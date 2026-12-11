@@ -349,10 +349,10 @@ or schema-invalid `stages` or `human_gate` values fail closed with HTTP 503 and 
 
 ### AC-27 Issue-triggered workflow demo quickstart
 `README.md` includes a concise `## Issue-triggered workflow demo` section walking customers through all 5
-onboarding steps (Harness Configs -> Agent Templates (`agents.md`) -> `WORKFLOW.md` & DP-001 hooks ->
-GitHub Issues -> Future GitHub/Jira Triggers), referencing `WORKFLOW.md`, `.workflow/workflow.yaml`,
-`.claude/settings.json`, and `.gemini/settings.json`, while keeping `README.md` <= 400 lines and passing
-all honesty and hygiene gates.
+onboarding steps (Harness Configs -> Agent Templates (`templates/core-coordinator/agents.md`) ->
+`WORKFLOW.md` & DP-001 hooks -> GitHub Issues -> Future GitHub/Jira Triggers), referencing `WORKFLOW.md`,
+`.workflow/workflow.yaml`, `.claude/settings.json`, and `.gemini/settings.json`, while keeping
+`README.md` <= 400 lines and passing all honesty and hygiene gates.
 - tests/test_workflow_template_wiring.py::test_readme_includes_issue_triggered_workflow_demo_quickstart
 
 ## Out of scope
