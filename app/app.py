@@ -28,12 +28,13 @@ CONTENT_SECURITY_POLICY = (
 NO_STORE_PREFIXES = ("/api/", "/health", "/ready")
 
 
-def _security_headers(response: Response, permissions_policy: str | None) -> None:
+def _security_headers(response: Response, permissions_policy: str | None, referrer_policy: str | None) -> None:
     response.headers.setdefault("Content-Security-Policy", CONTENT_SECURITY_POLICY)
     if permissions_policy:
         response.headers.setdefault("Permissions-Policy", permissions_policy)
     response.headers.setdefault("X-Content-Type-Options", "nosniff")
-    response.headers.setdefault("Referrer-Policy", "no-referrer")
+    if referrer_policy:
+        response.headers.setdefault("Referrer-Policy", referrer_policy)
     response.headers.setdefault("X-Frame-Options", "DENY")
     if request.path.startswith(NO_STORE_PREFIXES):
         response.headers["Cache-Control"] = "no-store"
@@ -54,9 +55,12 @@ def create_app(root: Path | str | None = None) -> Flask:
     app.extensions["console.store"] = store
     app.extensions["console.backends"] = TaskBackendService(store)
     try:
-        app.extensions["console.permissions_policy"] = store.get("app_settings")["server"]["permissions_policy"]
+        server = store.get("app_settings")["server"]
+        app.extensions["console.permissions_policy"] = server["permissions_policy"]
+        app.extensions["console.referrer_policy"] = server["referrer_policy"]
     except ConfigError:
         app.extensions["console.permissions_policy"] = None
+        app.extensions["console.referrer_policy"] = None
 
     @app.before_request
     def _start_request() -> None:
@@ -72,12 +76,17 @@ def create_app(root: Path | str | None = None) -> Flask:
         telemetry.RING.configure(settings["telemetry"]["ring_size"])
         request.max_content_length = settings["server"]["max_request_bytes"]
         app.extensions["console.permissions_policy"] = settings["server"]["permissions_policy"]
+        app.extensions["console.referrer_policy"] = settings["server"]["referrer_policy"]
 
     @app.after_request
     def _finish_request(response: Response) -> Response:
         trace_id = request.environ.get("console.trace_id") or telemetry.current_trace_id()
         response.headers["X-Trace-Id"] = trace_id
-        _security_headers(response, app.extensions.get("console.permissions_policy"))
+        _security_headers(
+            response,
+            app.extensions.get("console.permissions_policy"),
+            app.extensions.get("console.referrer_policy"),
+        )
         if not request.path.startswith("/static/"):
             started = request.environ.get("console.started", time.perf_counter())
             failed = response.status_code >= HTTPStatus.BAD_REQUEST
