@@ -101,6 +101,16 @@ carries `X-Trace-Id`, and each request logs one JSON line to stdout.
 - `qa/`: HTTP smoke and Playwright browser sweep run against a live server.
 - `tests/`: happy-path, edge-case, chaos, honesty, AST zero-hardcoding, wiring, and hygiene tests.
 
+## Issue-triggered workflow demo
+
+Walk through how an opened issue drives the six-stage release workflow (`S1_SPEC` to `S6_DEPLOY_CLOSE`):
+
+1. **Harness Configs:** `.claude/settings.json` (`PreToolUse`) and `.gemini/settings.json` (`BeforeTool`) wire the committed DP-001 guard into local agent harnesses.
+2. **Agent Templates:** Role prompts in `templates/core-coordinator/agents.md` (and `AGENTS.md`) instruct coordinators and specialists to read the workflow contract first and dispatch with `WORKFLOW_STAGE`, exit gates, and disjoint file leases.
+3. **`WORKFLOW.md` & DP-001 hooks:** `WORKFLOW.md`, `.workflow/workflow.yaml`, and `dreamstore/hooks/dp001_pre_tool_guard.py` enforce `S1_SPEC -> S6_DEPLOY_CLOSE` stage gates fail-closed on tool calls.
+4. **GitHub Issues:** Each issue progresses through `stage:S1_SPEC`..`stage:S6_DEPLOY_CLOSE` labels, specialist actor comments, PR verification, and chained HMAC-SHA256 `gate_receipt`s.
+5. **Future GitHub/Jira Triggers:** Pluggable task backends in `config/task_backends.json` and `.workflow/task_backend.py` enable automatic Scion triggers from GitHub Issues and Jira or Linear webhooks.
+
 ## Demo readiness check 2026-11-15
 
 Verified hybrid release workflow (`S1_SPEC` to `S6_DEPLOY_CLOSE`) with `task_backend=github` on `aafactory01/osprey-core` (no application behaviour change).
