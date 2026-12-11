@@ -11,8 +11,10 @@ from __future__ import annotations
 
 import copy
 import json
+import re
 import threading
 import time
+import uuid
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Callable
@@ -21,6 +23,7 @@ from app import telemetry
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 SCHEMA_RELPATH = "config/config_schema.json"
+_HEADER_NAME_RE = re.compile(r"\A[A-Za-z0-9-]+\Z")
 
 CONFIG_MISSING = "CONFIG_MISSING"
 CONFIG_UNREADABLE = "CONFIG_UNREADABLE"
@@ -74,6 +77,15 @@ def _check_bounds(value: Any, spec: dict[str, Any], path: str, errors: list[str]
             errors.append(f"{path}: string shorter than {min_len}")
         if spec.get("header_value") and (not value.isascii() or not value.isprintable() or value != value.strip()):
             errors.append(f"{path}: header value must be printable ASCII without surrounding whitespace")
+        if spec.get("no_whitespace") and any(ch.isspace() for ch in value):
+            errors.append(f"{path}: must not contain whitespace")
+        if spec.get("header_name") and _HEADER_NAME_RE.fullmatch(value) is None:
+            errors.append(f"{path}: invalid HTTP header name")
+        if spec.get("regex"):
+            try:
+                re.compile(value)
+            except re.error as exc:
+                errors.append(f"{path}: invalid regex ({exc})")
     is_number = isinstance(value, (int, float)) and not isinstance(value, bool)
     if is_number and "min" in spec and value < spec["min"]:
         errors.append(f"{path}: {value} is below minimum {spec['min']}")
@@ -81,6 +93,24 @@ def _check_bounds(value: Any, spec: dict[str, Any], path: str, errors: list[str]
         errors.append(f"{path}: {value} is above maximum {spec['max']}")
     if isinstance(value, (list, dict)) and len(value) < spec.get("min_items", 0):
         errors.append(f"{path}: needs at least {spec['min_items']} item(s)")
+
+
+def _check_uuid_prefix_match(
+    container: dict[str, Any], key: str, prefix_key: str, path: str, errors: list[str]
+) -> None:
+    pattern_text = container.get(key)
+    if not isinstance(pattern_text, str):
+        return
+    try:
+        compiled = re.compile(pattern_text)
+    except re.error as exc:
+        errors.append(f"{path}.{key}: invalid regex ({exc})")
+        return
+    prefix = container.get(prefix_key)
+    if isinstance(prefix, str):
+        sample = f"{prefix}{uuid.UUID(int=0).hex}"
+        if compiled.fullmatch(sample) is None or "\r" in sample or "\n" in sample:
+            errors.append(f"{path}.{key}: pattern does not match generated {prefix_key} + uuid4 hex")
 
 
 def validate(value: Any, spec: Any, path: str, errors: list[str]) -> None:
@@ -103,6 +133,8 @@ def validate(value: Any, spec: Any, path: str, errors: list[str]) -> None:
                 errors.append(f"{path}.{key}: required key missing")
             else:
                 validate(value[key], sub_spec, f"{path}.{key}", errors)
+                if isinstance(sub_spec, dict) and isinstance(sub_spec.get("must_match_uuid_prefix_key"), str):
+                    _check_uuid_prefix_match(value, key, sub_spec["must_match_uuid_prefix_key"], path, errors)
         for key, sub_spec in spec.get("optional", {}).items():
             if key in value:
                 validate(value[key], sub_spec, f"{path}.{key}", errors)

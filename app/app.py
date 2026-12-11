@@ -7,9 +7,12 @@ a perf_counter latency, and one structured JSON telemetry line; security headers
 from __future__ import annotations
 
 import os
+import re
 import time
+import uuid
 from http import HTTPStatus
 from pathlib import Path
+from typing import Any
 
 from flask import Flask, Response, request
 
@@ -40,6 +43,30 @@ def _security_headers(response: Response, permissions_policy: str | None, referr
         response.headers["Cache-Control"] = "no-store"
 
 
+def _load_request_id_cfg(server: dict[str, Any]) -> tuple[str, str, re.Pattern[str]]:
+    return (
+        server["request_id_header"],
+        server["request_id_prefix"],
+        re.compile(server["request_id_pattern"]),
+    )
+
+
+def _resolve_request_id(cfg: tuple[str, str, re.Pattern[str]]) -> tuple[str, str]:
+    header, prefix, pattern = cfg
+    incoming = request.headers.get(header)
+    if (
+        isinstance(incoming, str)
+        and incoming
+        and incoming.isascii()
+        and incoming.isprintable()
+        and "\r" not in incoming
+        and "\n" not in incoming
+        and pattern.fullmatch(incoming) is not None
+    ):
+        return header, incoming
+    return header, f"{prefix}{uuid.uuid4().hex}"
+
+
 def _severity(status_code: int) -> str:
     if status_code >= HTTPStatus.INTERNAL_SERVER_ERROR:
         return "ERROR"
@@ -58,9 +85,11 @@ def create_app(root: Path | str | None = None) -> Flask:
         server = store.get("app_settings")["server"]
         app.extensions["console.permissions_policy"] = server["permissions_policy"]
         app.extensions["console.referrer_policy"] = server["referrer_policy"]
+        app.extensions["console.request_id_cfg"] = _load_request_id_cfg(server)
     except ConfigError:
         app.extensions["console.permissions_policy"] = None
         app.extensions["console.referrer_policy"] = None
+        app.extensions["console.request_id_cfg"] = None
 
     @app.before_request
     def _start_request() -> None:
@@ -77,11 +106,16 @@ def create_app(root: Path | str | None = None) -> Flask:
         request.max_content_length = settings["server"]["max_request_bytes"]
         app.extensions["console.permissions_policy"] = settings["server"]["permissions_policy"]
         app.extensions["console.referrer_policy"] = settings["server"]["referrer_policy"]
+        app.extensions["console.request_id_cfg"] = _load_request_id_cfg(settings["server"])
 
     @app.after_request
     def _finish_request(response: Response) -> Response:
         trace_id = request.environ.get("console.trace_id") or telemetry.current_trace_id()
         response.headers["X-Trace-Id"] = trace_id
+        req_id_cfg = app.extensions.get("console.request_id_cfg")
+        if req_id_cfg is not None:
+            req_header, req_id = _resolve_request_id(req_id_cfg)
+            response.headers[req_header] = req_id
         _security_headers(
             response,
             app.extensions.get("console.permissions_policy"),
