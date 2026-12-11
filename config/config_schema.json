@@ -150,6 +150,7 @@
           "id": {"type": "str", "min_length": 1},
           "title": {"type": "str", "min_length": 1},
           "mode": {"type": "str", "enum": ["agentic", "deterministic"]},
+          "human_gate": {"type": "str", "enum": ["required", "none"]},
           "owners": {"type": "list", "min_items": 1, "items": "str"},
           "summary": "str",
           "entry_gates": {"type": "list", "min_items": 1, "items": "str"},

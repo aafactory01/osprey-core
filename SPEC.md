@@ -338,6 +338,15 @@ and structured error taxonomy; omitted only while `config/app_settings.json` has
 - tests/test_ac25_request_id.py::test_request_id_generates_prefixed_id_when_absent_or_unsafe
 - tests/test_ac25_request_id.py::test_request_id_invalid_config_fails_closed
 
+### AC-26 Computed stage_summary in GET /api/workflow
+GET `/api/workflow` includes `stage_summary` with integer counts `total` (6), `agentic` (4), `deterministic` (2), and `human_gates` (2)
+computed dynamically from `stages` in `config/workflow_stages.json` (each stage declares `human_gate` as `"required"` or `"none"`
+matching `.workflow/workflow.yaml`, validated by `config/config_schema.json`; zero hardcoded counts in Python). Missing, malformed,
+or schema-invalid `stages` or `human_gate` values fail closed with HTTP 503 and a structured error taxonomy.
+- tests/test_ac26_stage_summary.py::test_workflow_returns_computed_stage_summary
+- tests/test_ac26_stage_summary.py::test_workflow_stage_summary_follows_config_changes
+- tests/test_ac26_stage_summary.py::test_workflow_stage_summary_fails_closed_on_invalid_schema
+
 ## Out of scope
 
 - Live workflow tracking: stage progress and receipts are a labelled sample scenario.
