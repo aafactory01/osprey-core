@@ -9,6 +9,11 @@
     "agentic": "Agents plan and execute; deterministic exit gates check the evidence before the stage can close.",
     "deterministic": "Scripts run fixed commands with no agent judgment; a failed check bounces the release to the stage that owns the fix."
   },
+  "hook_wiring_paths": {
+    "claude_settings_present": ".claude/settings.json",
+    "gemini_settings_present": ".gemini/settings.json",
+    "guard_script_present": "dreamstore/hooks/dp001_pre_tool_guard.py"
+  },
   "stages": [
     {
       "id": "S1_SPEC",

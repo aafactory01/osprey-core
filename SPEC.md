@@ -304,6 +304,18 @@ error taxonomy.
 - tests/test_api_core.py::test_ui_config_short_sha_falls_back_to_unset_label
 - tests/test_api_core.py::test_topbar_renders_short_sha_next_to_revision
 
+### AC-23 DP-001 harness hook wiring status
+GET `/api/workflow` returns a `hook_wiring` object with booleans `claude_settings_present`,
+`gemini_settings_present`, `guard_script_present` (checked live against repo paths configured in
+`config/workflow_stages.json` under `hook_wiring_paths`, zero hardcoded paths in Python), and string
+`active_policy_version` loaded from `config/dp001_guard_policy.json` (zero hardcoded policy version
+in Python). Missing, unreadable, malformed, or schema-invalid `config/dp001_guard_policy.json` or
+`config/workflow_stages.json` causes GET `/api/workflow` to fail closed with HTTP 503 and a structured
+error taxonomy.
+- tests/test_ac23_hook_wiring.py::test_workflow_returns_hook_wiring_status
+- tests/test_ac23_hook_wiring.py::test_workflow_hook_wiring_reflects_missing_files
+- tests/test_ac23_hook_wiring.py::test_workflow_hook_wiring_fails_closed_on_invalid_policy
+
 ## Out of scope
 
 - Live workflow tracking: stage progress and receipts are a labelled sample scenario.
