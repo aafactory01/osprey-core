@@ -327,6 +327,17 @@ omitted only while `config/app_settings.json` has never loaded since startup (no
 - tests/test_ac24_referrer_policy.py::test_referrer_policy_invalid_config_fails_closed
 - tests/test_ac24_referrer_policy.py::test_referrer_policy_omitted_when_settings_never_loaded
 
+### AC-25 Config-driven X-Request-Id header
+`config/app_settings.json` declares `server.request_id_header` (`"X-Request-Id"`), `server.request_id_prefix`
+(`"req-"`), and `server.request_id_pattern` (`"^[A-Za-z0-9._-]{1,64}$"`), validated by `config/config_schema.json`
+(never hardcoded in Python). Every HTTP response emits the configured header: valid incoming values matching
+`server.request_id_pattern` are echoed verbatim; absent, blank, or unsafe values get `<request_id_prefix><hex>`
+(`uuid4().hex`). Missing, blank, or schema-invalid config (or invalid regex) fails closed with HTTP 503
+and structured error taxonomy; omitted only while `config/app_settings.json` has never loaded since startup.
+- tests/test_ac25_request_id.py::test_request_id_echoes_valid_incoming_header
+- tests/test_ac25_request_id.py::test_request_id_generates_prefixed_id_when_absent_or_unsafe
+- tests/test_ac25_request_id.py::test_request_id_invalid_config_fails_closed
+
 ## Out of scope
 
 - Live workflow tracking: stage progress and receipts are a labelled sample scenario.
