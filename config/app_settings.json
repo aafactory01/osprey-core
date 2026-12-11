@@ -7,7 +7,10 @@
     "bind_host": "0.0.0.0",
     "max_request_bytes": 65536,
     "permissions_policy": "camera=(), microphone=(), geolocation=()",
-    "referrer_policy": "no-referrer"
+    "referrer_policy": "no-referrer",
+    "request_id_header": "X-Request-Id",
+    "request_id_prefix": "req-",
+    "request_id_pattern": "^[A-Za-z0-9._-]{1,64}$"
   },
   "runtime": {
     "service_env_var": "K_SERVICE",
