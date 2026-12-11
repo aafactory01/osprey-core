@@ -139,6 +139,9 @@
         "source_label": {"type": "str", "min_length": 1},
         "current_stage": {"type": "str", "min_length": 1},
         "mode_descriptions": {"type": "dict", "required": {"agentic": "str", "deterministic": "str"}},
+        "hook_wiring_paths": {"type": "dict", "values": {"type": "str", "min_length": 1}, "required": {
+          "claude_settings_present": {"type": "str", "min_length": 1}, "gemini_settings_present": {"type": "str", "min_length": 1}, "guard_script_present": {"type": "str", "min_length": 1}
+        }},
         "stages": {"type": "list", "min_items": 1, "items": {"type": "dict", "required": {
           "id": {"type": "str", "min_length": 1},
           "title": {"type": "str", "min_length": 1},
@@ -195,7 +198,7 @@
       "path": "config/dp001_guard_policy.json",
       "spec": {"type": "dict", "required": {
         "policy_id": "str", "description": "str",
-        "active_version": "str", "baseline_version": "str", "candidate_version": "str",
+        "active_version": {"type": "str", "min_length": 1}, "baseline_version": "str", "candidate_version": "str",
         "default_decision": {"type": "str", "enum": ["allow", "block"]},
         "stage_env_var": "str", "version_env_var": "str",
         "stage_order": {"type": "list", "min_items": 1, "items": "str"},

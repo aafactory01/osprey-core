@@ -42,6 +42,7 @@ def load_task_backend_module(path: Path = _MODULE_PATH) -> ModuleType:
 def workflow_view(store: ConfigStore) -> dict[str, Any]:
     """Workflow stages with status derived from `current_stage` (completed / active / pending)."""
     cfg = store.get("workflow_stages")
+    policy = store.get("dp001_guard_policy")
     ids = [stage["id"] for stage in cfg["stages"]]
     if len(set(ids)) != len(ids):
         raise ConfigError("CONFIG_SCHEMA", "config/workflow_stages.json", "duplicate stage ids")
@@ -53,6 +54,11 @@ def workflow_view(store: ConfigStore) -> dict[str, Any]:
         status = STAGE_COMPLETED if index < current else STAGE_ACTIVE if index == current else STAGE_PENDING
         stages.append({**stage, "position": index + 1, "status": status,
                        "mode_description": cfg["mode_descriptions"][stage["mode"]]})
+    hook_wiring: dict[str, Any] = {
+        key: (store.root / relpath).is_file()
+        for key, relpath in cfg["hook_wiring_paths"].items()
+    }
+    hook_wiring["active_policy_version"] = policy["active_version"]
     return {
         "workflow_id": cfg["workflow_id"],
         "version": cfg["version"],
@@ -61,6 +67,7 @@ def workflow_view(store: ConfigStore) -> dict[str, Any]:
         "source_label": cfg["source_label"],
         "current_stage": cfg["current_stage"],
         "stages": stages,
+        "hook_wiring": hook_wiring,
     }
 
 
