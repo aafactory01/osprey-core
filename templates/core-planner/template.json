@@ -6,8 +6,13 @@
     "env": {
       "OSPREY_ROLE": "lead"
     },
-    "image": "scion-antigravity@sha256:61aa04a0d58d66bada3c356a50e572351eabd0d3fe10a22f4c1ee59b53808489",
-    "model": "Gemini 4 Argon (High)",
+    "harness_config": "antigravity",
+    "image": "us-central1-docker.pkg.dev/gement02/osprey-scion/scion-antigravity@sha256:e4ed51edfff4f2fc1014184b749a8c50fead6a53f803e749a68d341bb029fc85",
+    "kubernetes": {
+      "namespace": "osprey-agents",
+      "serviceAccountName": "osprey-agents-ksa"
+    },
+    "model": "Gemini 4 Neon (High)",
     "resources": {
       "disk": "2Gi",
       "limits": {
@@ -21,7 +26,7 @@
     },
     "system_prompt": "system-prompt.md"
   },
-  "contentHash": "sha256:e5391d4c4f83c58185e89e3aa4bd530af0e5bf47f1e7a8529b39abaf6cd63a99",
+  "contentHash": "sha256:ee6240072d14e8780948dc2fcc2225bd967b7b17e1dab70a577dc0bd4b343864",
   "created": "2026-11-14T19:25:10.892181Z",
   "defaultHarnessConfig": "antigravity",
   "description": "osprey-core planner: S1_SPEC work-package decomposition, dependency graph, acceptance mapping",
@@ -30,20 +35,20 @@
     {
       "mode": null,
       "path": "agents.md",
-      "sha256": "1e3f40466858cd424160ce5fd97236287fe76824f7cbe22d7e3350e7f864afc5",
-      "size": 1662
+      "sha256": "874c169efcb2c5c67b4150f2dfece2e8395c601679a5aa5e04f9aede8c66b4ca",
+      "size": 4949
     },
     {
       "mode": null,
       "path": "scion-agent.yaml",
-      "sha256": "b7bdf3e6acc018a08b98fdb0f7494ddc1d5e13a31aeaa31fca4a1f904b22bb88",
-      "size": 496
+      "sha256": "f5196a22c6b984ab5c3aadc924fb2c2a4c4e56d9b9d53767d349f9fd39043d35",
+      "size": 772
     },
     {
       "mode": null,
       "path": "system-prompt.md",
-      "sha256": "b479b602fed746d0431113d91693d2c7d46863c7b15afcb87591db54f73a15f8",
-      "size": 247
+      "sha256": "b5e3d6eff0aa35f9fe31ccb22c627d38b7253989ed295c8f30dcc9f84cb537c5",
+      "size": 774
     }
   ],
   "harness": "antigravity",
@@ -57,5 +62,5 @@
     "path": "/api/v1/templates/23c6d55b-85c2-41ef-af42-d8a0b8c71ac1"
   },
   "status": "active",
-  "updated": "2026-11-14T20:07:07.247906Z"
+  "updated": "2026-12-11T15:25:26.874563Z"
 }

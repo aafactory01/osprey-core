@@ -4,10 +4,16 @@ description: "osprey-core docs writer: runbook, API reference, release notes and
 agent_instructions: agents.md
 system_prompt: system-prompt.md
 default_harness_config: antigravity
-model: "Gemini 4 Argon (High)"
+model: "Gemini 4 Hydrogen (High)"
 resources:
   requests: {cpu: 250m, memory: 512Mi}
   limits: {cpu: 500m, memory: 1Gi}
   disk: 2Gi
 env:
   OSPREY_ROLE: developer
+harness_config: antigravity
+harness_auth: vertex-ai
+image: us-central1-docker.pkg.dev/gement02/osprey-scion/scion-antigravity@sha256:e4ed51edfff4f2fc1014184b749a8c50fead6a53f803e749a68d341bb029fc85
+kubernetes:
+  namespace: osprey-agents
+  serviceAccountName: osprey-agents-ksa

@@ -1,13 +1,18 @@
 {
   "agentConfig": {
     "agent_instructions": "agents.md",
-    "default_harness_config": "antigravity",
+    "default_harness_config": "claude",
     "detached": null,
     "env": {
       "OSPREY_ROLE": "qa-tester"
     },
-    "image": "scion-antigravity@sha256:61aa04a0d58d66bada3c356a50e572351eabd0d3fe10a22f4c1ee59b53808489",
-    "model": "Gemini 4 Argon (High)",
+    "harness_config": "claude",
+    "image": "us-central1-docker.pkg.dev/gement02/osprey-scion/scion-claude@sha256:14b47a1ac0cbd84569ad99faeb3778e27e1dcf4005c3c7ade7c0d5277550c884",
+    "kubernetes": {
+      "namespace": "osprey-agents",
+      "serviceAccountName": "osprey-agents-ksa"
+    },
+    "model": "claude-opus-5-5@default",
     "resources": {
       "disk": "2Gi",
       "limits": {
@@ -21,32 +26,32 @@
     },
     "system_prompt": "system-prompt.md"
   },
-  "contentHash": "sha256:3ebaf568bd8f489b38a16ce5ce8b56d7ff69079cebb34f1d9ef4cc8b74e544bd",
+  "contentHash": "sha256:c30abb5de708bf482700816ad25b574463a4b3ad434befcb4858fde605d4e140",
   "created": "2026-11-14T19:25:23.594535Z",
-  "defaultHarnessConfig": "antigravity",
+  "defaultHarnessConfig": "claude",
   "description": "osprey-core tester: S3_TEST pytest triad (happy path, edge cases, chaos) with evidence",
   "displayName": "osprey-core Tester",
   "files": [
     {
       "mode": null,
       "path": "agents.md",
-      "sha256": "7b992eee5d0ee340b82123abd486c6e0584e1245455c951ba4307e879bce4822",
-      "size": 1698
+      "sha256": "473faaef9970246400ed660d2e24b42bf408bc41f7a7f6f7ff00c00a7c7e30db",
+      "size": 6233
     },
     {
       "mode": null,
       "path": "scion-agent.yaml",
-      "sha256": "154bcaedfd2a07d8404a55e123524b23d96ad9d91071fa83465e73913b7922e4",
-      "size": 490
+      "sha256": "9b97f455b4f517aa26834b23215220d90348ecfc277bc2e7234eb90313ef24b7",
+      "size": 757
     },
     {
       "mode": null,
       "path": "system-prompt.md",
-      "sha256": "f32becf232f6dfdc5e908ae484c78c02c005d4ddb377c8c3f8b370f0fb57a95e",
-      "size": 251
+      "sha256": "1590164f36ee932b4fdf099cc8593e247cca4755a87cc16f04da9c384dc875e7",
+      "size": 981
     }
   ],
-  "harness": "antigravity",
+  "harness": "claude",
   "id": "aeb52e58-14d3-4513-a516-1016384e01f5",
   "name": "core-tester",
   "scope": "project",
@@ -57,5 +62,5 @@
     "path": "/api/v1/templates/aeb52e58-14d3-4513-a516-1016384e01f5"
   },
   "status": "active",
-  "updated": "2026-11-14T20:07:07.247906Z"
+  "updated": "2026-12-11T15:25:50.95987Z"
 }

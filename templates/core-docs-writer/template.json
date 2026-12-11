@@ -6,8 +6,13 @@
     "env": {
       "OSPREY_ROLE": "developer"
     },
-    "image": "scion-antigravity@sha256:61aa04a0d58d66bada3c356a50e572351eabd0d3fe10a22f4c1ee59b53808489",
-    "model": "Gemini 4 Argon (High)",
+    "harness_config": "antigravity",
+    "image": "us-central1-docker.pkg.dev/gement02/osprey-scion/scion-antigravity@sha256:e4ed51edfff4f2fc1014184b749a8c50fead6a53f803e749a68d341bb029fc85",
+    "kubernetes": {
+      "namespace": "osprey-agents",
+      "serviceAccountName": "osprey-agents-ksa"
+    },
+    "model": "Gemini 4 Hydrogen (High)",
     "resources": {
       "disk": "2Gi",
       "limits": {
@@ -21,7 +26,7 @@
     },
     "system_prompt": "system-prompt.md"
   },
-  "contentHash": "sha256:5bb4777030f363937728eb3c5a5a60c50c7d268b131405c090682d338aa5ea56",
+  "contentHash": "sha256:14bde816a04ec3bc1d1c60322f4cfb5d425b8a3861d2bb4a0944f30e62249ca6",
   "created": "2026-11-14T19:25:36.881102Z",
   "defaultHarnessConfig": "antigravity",
   "description": "osprey-core docs writer: runbook, API reference, release notes and the S6 close packet",
@@ -30,20 +35,20 @@
     {
       "mode": null,
       "path": "agents.md",
-      "sha256": "723bdb8d195805dd32d239928e4822485e8554fb869f6b6ab83f7874923c99d0",
-      "size": 1730
+      "sha256": "2ebb208e87c85500752942b8e7f2be38512e72ab9ada9fdc6332f1ae5749ef75",
+      "size": 8242
     },
     {
       "mode": null,
       "path": "scion-agent.yaml",
-      "sha256": "35cfa8cbcee1eac1620444b774cbe0f8586222b39c5f4fd9f474e5bf92781f44",
-      "size": 498
+      "sha256": "05206044f203fe0406caef1869a70ae129499bf9c86024a89747c533cd8c0e17",
+      "size": 778
     },
     {
       "mode": null,
       "path": "system-prompt.md",
-      "sha256": "4d7894f056eff045b13a2bf9a49edde911a03425eae633dc9fda74c5c67984dd",
-      "size": 256
+      "sha256": "01f1f1f5572ab6a0d0c09d50f69cd56d7c21142624647f6ac9dd31f7c788f7cc",
+      "size": 783
     }
   ],
   "harness": "antigravity",
@@ -57,5 +62,5 @@
     "path": "/api/v1/templates/0b1db3d8-a7a6-4131-86ea-e49fcb89c36d"
   },
   "status": "active",
-  "updated": "2026-11-14T20:07:07.247906Z"
+  "updated": "2026-12-11T15:25:17.284081Z"
 }

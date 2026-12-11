@@ -4,24 +4,29 @@
     "default_harness_config": "antigravity",
     "detached": null,
     "env": {
-      "OSPREY_ROLE": "lead"
+      "OSPREY_ROLE": "sub-coordinator"
     },
-    "image": "scion-antigravity@sha256:61aa04a0d58d66bada3c356a50e572351eabd0d3fe10a22f4c1ee59b53808489",
-    "model": "Gemini 4 Argon (High)",
+    "harness_config": "antigravity",
+    "image": "us-central1-docker.pkg.dev/gement02/osprey-scion/scion-antigravity@sha256:e4ed51edfff4f2fc1014184b749a8c50fead6a53f803e749a68d341bb029fc85",
+    "kubernetes": {
+      "namespace": "osprey-agents",
+      "serviceAccountName": "osprey-agents-ksa"
+    },
+    "model": "Gemini 4 Neon (High)",
     "resources": {
       "disk": "2Gi",
       "limits": {
-        "cpu": "500m",
-        "memory": "1Gi"
+        "cpu": "2",
+        "memory": "2Gi"
       },
       "requests": {
-        "cpu": "250m",
-        "memory": "512Mi"
+        "cpu": "500m",
+        "memory": "1Gi"
       }
     },
     "system_prompt": "system-prompt.md"
   },
-  "contentHash": "sha256:dd8af2a630c19d84fc4e3a61d8eb80f9365ac992d0d15d7eec31496294b90cc8",
+  "contentHash": "sha256:7b681f4987ea203be4c9f5f0204bf3301962267e749ac2c32c34384fb89d302c",
   "created": "2026-11-14T19:25:05.860318Z",
   "defaultHarnessConfig": "antigravity",
   "description": "osprey-core domain sub-coordinator: manages one disjoint specialist tree and verifies hand-backs",
@@ -30,20 +35,26 @@
     {
       "mode": null,
       "path": "agents.md",
-      "sha256": "a576a3b606010b5e7d29271547802684776a5a0e8e8ffc8b8b420f29effadda6",
-      "size": 1843
+      "sha256": "99f4846b4ef28852f4102a5354ce368e1b571acabf6484174ece2dc16da0f20f",
+      "size": 18710
     },
     {
       "mode": null,
       "path": "scion-agent.yaml",
-      "sha256": "3123206bcbe3b8b7e71248c28b6d5e67e2e65dce5c271c6c774283856ecfcb34",
-      "size": 507
+      "sha256": "e4cdd5627d7c7c6cf25bf532919049719c69cbc94dc65b0b34d557155ad90622",
+      "size": 875
     },
     {
       "mode": null,
       "path": "system-prompt.md",
-      "sha256": "b145369cf7ce1048bc59daff52fe74347f1c0a9eca2e49fb793e511f0760943b",
-      "size": 255
+      "sha256": "51d0a42cbd5fd4cb0ca32a9c03d2785e44a401efa14c51ae81a946bb6ad120dd",
+      "size": 3848
+    },
+    {
+      "mode": null,
+      "path": "workflow_orchestration.json",
+      "sha256": "9da2bb8f8ef5eec355e05f0291433623e2aa3b7a2af393dd0ffa6c5a8a2a30a4",
+      "size": 8763
     }
   ],
   "harness": "antigravity",
@@ -57,5 +68,5 @@
     "path": "/api/v1/templates/3c94e2d4-e3ce-42ce-b80f-a4f3aaa5805a"
   },
   "status": "active",
-  "updated": "2026-11-14T20:07:07.247906Z"
+  "updated": "2026-12-11T15:25:48.452557Z"
 }

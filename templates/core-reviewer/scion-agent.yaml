@@ -1,13 +1,19 @@
-# osprey-core project template "reviewer" (lane C1). Only this file is parsed; content files are referenced by name.
+# Factory Osprey — role template "reviewer" (explicit image, harness_auth, and bounded resources from onboarding_template_integrity.json)
 schema_version: "1"
-description: "osprey-core reviewer: S4_REVIEW independent council review (Gemini / Claude Opus / Claude Fable)"
+description: "Reviewer — reviews diffs against the acceptance criteria and the factory rules; approves or requests changes; never edits code"
 agent_instructions: agents.md
 system_prompt: system-prompt.md
 default_harness_config: antigravity
-model: "Gemini 4 Argon (High)"
+harness_config: antigravity
+harness_auth: vertex-ai
+image: us-central1-docker.pkg.dev/gement02/osprey-scion/scion-antigravity@sha256:e4ed51edfff4f2fc1014184b749a8c50fead6a53f803e749a68d341bb029fc85
+model: "Gemini 4 Neon (High)"
 resources:
   requests: {cpu: 250m, memory: 512Mi}
   limits: {cpu: 500m, memory: 1Gi}
   disk: 2Gi
+kubernetes:
+  namespace: osprey-agents
+  serviceAccountName: osprey-agents-ksa
 env:
-  OSPREY_ROLE: qa-tester
+  OSPREY_ROLE: reviewer

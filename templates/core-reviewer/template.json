@@ -4,10 +4,15 @@
     "default_harness_config": "antigravity",
     "detached": null,
     "env": {
-      "OSPREY_ROLE": "qa-tester"
+      "OSPREY_ROLE": "reviewer"
     },
-    "image": "scion-antigravity@sha256:61aa04a0d58d66bada3c356a50e572351eabd0d3fe10a22f4c1ee59b53808489",
-    "model": "Gemini 4 Argon (High)",
+    "harness_config": "antigravity",
+    "image": "us-central1-docker.pkg.dev/gement02/osprey-scion/scion-antigravity@sha256:e4ed51edfff4f2fc1014184b749a8c50fead6a53f803e749a68d341bb029fc85",
+    "kubernetes": {
+      "namespace": "osprey-agents",
+      "serviceAccountName": "osprey-agents-ksa"
+    },
+    "model": "Gemini 4 Neon (High)",
     "resources": {
       "disk": "2Gi",
       "limits": {
@@ -21,7 +26,7 @@
     },
     "system_prompt": "system-prompt.md"
   },
-  "contentHash": "sha256:e5494689ad6363fe902d19ddab6927c2669e397bf6e7ef16b5f60b5b5ef339f4",
+  "contentHash": "sha256:fe471d1b2406ad3bdd2d4b5dd5761195f3e6e0b8c68c6c210db9283ffde56276",
   "created": "2026-11-14T19:25:28.098484Z",
   "defaultHarnessConfig": "antigravity",
   "description": "osprey-core reviewer: S4_REVIEW independent council review (Gemini / Claude Opus / Claude Fable)",
@@ -30,20 +35,20 @@
     {
       "mode": null,
       "path": "agents.md",
-      "sha256": "a7af4bd64881b5d5414d1ea9d3775f9ea1942de61d2f0b798a1c51b85cc0a31d",
-      "size": 1701
+      "sha256": "ee516ced108907937c484956923a912f4a80adf184bd8600b7dcf315e13e2a19",
+      "size": 13380
     },
     {
       "mode": null,
       "path": "scion-agent.yaml",
-      "sha256": "4959d07a25294913c34f3e3ef580237285a7bedf8e79a0c83d29409218c4a5cf",
-      "size": 505
+      "sha256": "8a26a52c366cfdce03970847509a81f9489e103603b36ffacf91c0f8e833cfde",
+      "size": 835
     },
     {
       "mode": null,
       "path": "system-prompt.md",
-      "sha256": "87d29d5c10fbb06d6839619ba368a48f8823eeed14c7fd2e24ba0a186c04112a",
-      "size": 253
+      "sha256": "29eef5cc6fec06f5122d9098c02b7fc5ee91a0d74a2cd78bdb21fada7de79c7f",
+      "size": 2522
     }
   ],
   "harness": "antigravity",
@@ -57,5 +62,5 @@
     "path": "/api/v1/templates/730e4d22-0a28-4fd7-b942-291a8a880d1d"
   },
   "status": "active",
-  "updated": "2026-11-14T20:07:07.247906Z"
+  "updated": "2026-12-11T15:25:37.488949Z"
 }

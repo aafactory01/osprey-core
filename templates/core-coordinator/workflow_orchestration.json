@@ -1,0 +1,315 @@
+{
+  "deploy_targets": {
+    "allowed_targets": [
+      "cloudflare-pages",
+      "cloud-run",
+      "both"
+    ],
+    "app_config_filename": "osprey.deploy.json",
+    "app_config_schema": "osprey/deploy-config/v1",
+    "ask_po_when_unset": true,
+    "both": {
+      "never_overwrite_static_with_dynamic": true,
+      "preserve_both_origins": true
+    },
+    "cloud_run": {
+      "default_iap_principals": [
+        "user:<po-email-redacted>"
+      ],
+      "firestore_delete_protection": true,
+      "firestore_pitr_enabled": true,
+      "iap_required": true,
+      "max_instances": 3,
+      "min_instances": 0,
+      "owner_roles": [
+        "platform-engineer",
+        "core-platform-engineer"
+      ],
+      "region": "us-central1",
+      "require_sha256_digest": true,
+      "workload_project": "<workload-gcp-project>"
+    },
+    "cloudflare_pages": {
+      "cost_tier": "$0/mo",
+      "default_visibility": "private",
+      "owner_role": "builder",
+      "publisher": "osprey-site-publisher",
+      "url_pattern": "https://pages.example.invalid/<slug>"
+    }
+  },
+  "dream_governance": {
+    "append_only_ledger": true,
+    "approval_states": [
+      "PENDING_PO_APPROVAL",
+      "APPROVED",
+      "NOT_APPROVED",
+      "ROLLED_BACK"
+    ],
+    "cadence_hours": 12,
+    "default_cron_local": "0 2,14 * * *",
+    "emit_telemetry_events": [
+      "dream_proposed",
+      "dream_approved",
+      "dream_rejected",
+      "dream_evaluated",
+      "dream_rolled_back"
+    ],
+    "execution_mode": "out_of_loop_async",
+    "human_gate_required": true,
+    "ledger_rel_path": "state/dream_ledger.jsonl",
+    "owner_roles": [
+      "dreamy",
+      "core-dreamy"
+    ],
+    "progression_states": [
+      "IMPROVING",
+      "STABLE",
+      "REGRESSING",
+      "DEGRADING"
+    ],
+    "shifts": [
+      "day_shift",
+      "night_shift"
+    ],
+    "surface_at_handoff_only": true
+  },
+  "efficiency_sla": {
+    "active_epic_watchdog_minutes": 5,
+    "hold_sub_coordinators_accountable": true,
+    "main_coordinator_owns_efficiency": true,
+    "max_handoff_wait_minutes": 5,
+    "max_sla_minutes": 1440,
+    "reap_completed_children": true,
+    "shift_left_parallel_harnesses": true,
+    "stall_escalate_minutes": 20,
+    "stall_warning_minutes": 10,
+    "stop_hook_emit_task_completed": true
+  },
+  "hierarchy": {
+    "coordinator_sub_coordinator_skill_parity": true,
+    "cpu_headroom_ceiling_pct": 80,
+    "flat_fanout_forbidden": true,
+    "mandatory_project_sub_coordinators": [
+      "sre",
+      "qa",
+      "chaos"
+    ],
+    "max_active_children_per_node": 6,
+    "max_atomic_task_human_hours": 4,
+    "max_depth": 4,
+    "min_layers": 2,
+    "spawn_mechanism": "scion start (ensure-worker-workspace pre-flight + scion delete cleanup)",
+    "split_rule": "Any task > 4 human-equivalent hours MUST split into disjoint parallel issues.",
+    "target_layers": 3
+  },
+  "model_routing": {
+    "coordinator_autonomy": true,
+    "forbid_auto_model": true,
+    "forbidden_model_patterns": [
+      "*argon*",
+      "auto",
+      "*fable-5-1*",
+      "*gemini-3*",
+      "*haiku*"
+    ],
+    "policy": "Template scion-agent.yaml model is ONLY a safe non-auto default (never auto, never Argon). coordinator and sub-coordinator have full autonomy to pick ANY model from the 4 approved families per task via scion start ... --model \"<model>\" (Gemini 4 Hydrogen (High), Gemini 4 Neon (High) on antigravity; claude-opus-5-5@default, claude-fable-5-2@default on claude) based on task complexity, speed, and cost — roles are NOT rigidly locked to one model, ONLY Argon, auto, and legacy models are banned.",
+    "template_model_is_safe_default_only": true,
+    "tiers": {
+      "balanced_standard": {
+        "allowed_models": [
+          "Gemini 4 Neon (High)"
+        ],
+        "default_model": "Gemini 4 Neon (High)",
+        "use_for": [
+          "slices_le_4h",
+          "sub_coord",
+          "builds",
+          "deploys"
+        ]
+      },
+      "deep_adversarial": {
+        "allowed_models": [
+          "claude-opus-5-5@default",
+          "claude-fable-5-2@default"
+        ],
+        "default_model": "claude-opus-5-5@default",
+        "use_for": [
+          "root_cause",
+          "arch",
+          "sre_chaos_qa_signoff"
+        ]
+      },
+      "fast_routine": {
+        "allowed_models": [
+          "Gemini 4 Hydrogen (High)"
+        ],
+        "default_model": "Gemini 4 Hydrogen (High)",
+        "use_for": [
+          "docs",
+          "lint",
+          "wiring_le_1h",
+          "probes"
+        ]
+      }
+    }
+  },
+  "project_extensibility": {
+    "allow_project_custom_templates": true,
+    "allow_project_custom_workflows": true,
+    "custom_template_dir": ".scion/templates",
+    "custom_template_guardrails": {
+      "bounded_resources_required": true,
+      "forbid_auto_model": true,
+      "forbid_latest_tag": true,
+      "forbidden_ksa_suffixes": [
+        "-platform-ksa",
+        "-coordinator-ksa",
+        "-deployer-ksa"
+      ],
+      "inherit_swe_sre_chaos_qa_rules": true,
+      "manifest_source": "config/harness_images.json",
+      "require_sha256_digest": true,
+      "required_worker_ksa": "osprey-agents-ksa"
+    },
+    "custom_template_scope": "project-grove",
+    "custom_workflow_dir": ".workflow/workflows",
+    "custom_workflow_schema": "osprey/project-workflow/v1",
+    "forbid_inline_hardcoded_workflow_scripts": true,
+    "global_template_mutation_requires_po": true,
+    "non_bypassable_workflow_gates": [
+      "sre",
+      "chaos",
+      "qa-council",
+      "po-release-gate"
+    ],
+    "priority_projects": [
+      "osprey-jira",
+      "osprey-linear",
+      "osprey-thoughts",
+      "osprey-core",
+      "osprey-wl-hello"
+    ]
+  },
+  "release_gate": {
+    "chaos_scope": [
+      "non_finite_and_bigint_fuzzing",
+      "utf8_and_utf16_surrogate_boundaries",
+      "type_confusion_and_mime_polyglots",
+      "in_flight_concurrency_and_partial_reject_races",
+      "scale_load_rate_limit_and_cold_start_ceilings",
+      "strict_blast_radius_caps_and_100pct_scrub"
+    ],
+    "final_signoff_body": "qa-council",
+    "hardening_loop_roles": [
+      "sre",
+      "chaos"
+    ],
+    "required_verdicts": {
+      "chaos": "CHAOS VERDICT: PASS",
+      "qa_council": "QA COUNCIL: PASS",
+      "sre": "SRE PRR: PASS"
+    },
+    "sre_swe_standards": [
+      "zero_hardcoding",
+      "config_as_json_api_rpc",
+      "zero_bandaids",
+      "strict_tdd_red_green_refactor",
+      "three_part_test_triad",
+      "max_400_loc_modularity",
+      "fail_closed_boundaries",
+      "durability_pitr_delete_protection",
+      "least_privilege_iam_iap",
+      "real_measured_telemetry"
+    ]
+  },
+  "schema_version": "osprey/workflow-orchestration/v1",
+  "telemetry_contract": {
+    "caught_by_enum": [
+      "system:ci-tdd",
+      "system:sre",
+      "system:chaos",
+      "system:qa-council",
+      "system:canary",
+      "human:po",
+      "human:user"
+    ],
+    "enterprise_dimensions": {
+      "autonomy": [
+        "unassisted_completion_rate",
+        "human_interventions_per_epic"
+      ],
+      "code_health": [
+        "loc_cap_adherence",
+        "churn_ratio",
+        "duplication_pct"
+      ],
+      "delivery_stability": [
+        "change_failure_rate",
+        "batch_size_loc",
+        "mttr_ms"
+      ],
+      "quality_adjusted_roi": [
+        "quality_adjusted_features_per_dollar",
+        "tokens_in",
+        "tokens_out",
+        "total_tokens",
+        "model",
+        "cost_usd"
+      ],
+      "security_posture": [
+        "sast_findings",
+        "sca_critical_cves",
+        "secrets_leaked",
+        "guardrail_blocks"
+      ],
+      "trajectory_efficiency": [
+        "issue_work_ms",
+        "rework_ms",
+        "rework_count",
+        "tool_calls_per_issue"
+      ],
+      "verification_depth": [
+        "line_coverage_pct",
+        "holdout_pass_rate",
+        "zero_stub_verified"
+      ]
+    },
+    "factory_value_dashboard_project": "osprey-factory-value",
+    "factory_value_kpis": [
+      "workflow_adherence",
+      "issue_work_ms",
+      "rework_ms",
+      "rework_count",
+      "feature_throughput",
+      "bugs_shipped",
+      "time_to_catch_bug_ms",
+      "time_to_remediation_ms"
+    ],
+    "forbid_synthetic_latencies": true,
+    "require_app_instrumentation": true,
+    "required_app_trace_fields": [
+      "trace_id",
+      "latency_ms",
+      "status",
+      "error_code",
+      "release_sha",
+      "service",
+      "project_slug"
+    ],
+    "required_attribution_dimensions": [
+      "project_slug",
+      "epic_id",
+      "feature_id",
+      "issue_id",
+      "rework_cycle"
+    ],
+    "required_cost_and_token_fields": [
+      "tokens_in",
+      "tokens_out",
+      "total_tokens",
+      "model",
+      "cost_usd"
+    ],
+    "schema_version": "osprey/factory-telemetry/v2"
+  }
+}
