@@ -2,6 +2,24 @@
 
 Every change to osprey-core moves through six stages. The stages follow the factory workflow kit.
 
+## Issue-triggered execution (GitHub Issues, Scion triggers, and agent templates)
+
+Agent templates drive this file directly so every GitHub issue follows the same auditable path:
+
+1. **Trigger / pickup:** A GitHub issue opens (dispatched manually today, or automatically via Scion
+   triggers). `core-coordinator` reads the issue (`gh issue view <N>`) and immediately reads `WORKFLOW.md`
+   and `.workflow/workflow.yaml` at the repository root before planning or delegating.
+2. **Stage-gated dispatch:** `core-coordinator` routes the issue sequentially through `S1_SPEC` to
+   `S6_DEPLOY_CLOSE` using the stage owners and gates declared below. Every dispatch to a sub-coordinator
+   or specialist names the issue `#N`, the active `WORKFLOW_STAGE`, the required exit-gate command, and
+   the disjoint file lease.
+3. **Fail-closed hook enforcement:** `.claude/settings.json` (`PreToolUse`) and `.gemini/settings.json`
+   (`BeforeTool`) are committed in this repository and run `dreamstore/hooks/dp001_pre_tool_guard.py` on
+   shell and file-write calls, blocking out-of-stage build or deploy commands even if prose is missed.
+4. **GitHub issue audit trail:** Each stage posts its actor comment, exit-gate evidence, and chained
+   HMAC-SHA256 `gate_receipt` on the GitHub issue and applies the matching `stage:S1_SPEC` through
+   `stage:S6_DEPLOY_CLOSE` labels.
+
 - S1 to S4 are **agentic**. Agents plan and do the work. A deterministic exit gate grades the evidence
   before the stage can close.
 - S5 and S6 are **deterministic**. Fixed scripts run with no agent judgment. S5 runs Cloud Build CI.

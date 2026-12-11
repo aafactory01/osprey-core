@@ -1,0 +1,15 @@
+{
+  "hooks": {
+    "BeforeTool": [
+      {
+        "matcher": "run_shell_command|write_file|replace",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 dreamstore/hooks/dp001_pre_tool_guard.py"
+          }
+        ]
+      }
+    ]
+  }
+}

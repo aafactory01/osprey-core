@@ -1,8 +1,11 @@
 # AGENTS.md: osprey-core team roster (25 agents)
 
-Read this file, `WORKFLOW.md`, and `team-memory/LESSONS_LEARNED.md` before starting work. The roster
-is also served by GET `/api/agents` from `config/agents.json`; a test checks that both list the
-same 25 agents.
+Read this file, `WORKFLOW.md`, and `team-memory/LESSONS_LEARNED.md` before starting work. When a GitHub
+issue is opened or delivered by Scion triggers, `core-coordinator` and every role template read
+`WORKFLOW.md` and `.workflow/workflow.yaml` first, drive `S1_SPEC` through `S6_DEPLOY_CLOSE` in order,
+and pass `Issue: #<N>`, `WORKFLOW_STAGE`, the exit-gate command, and disjoint file leases on every
+dispatch. The roster is also served by GET `/api/agents` from `config/agents.json`; a test checks that
+both list the same 25 agents.
 
 ## Operating rules
 
