@@ -69,6 +69,16 @@ def _resolve_hook_wiring(store: ConfigStore, wiring_paths: dict[str, str], activ
     return result
 
 
+def _stage_summary(stages: list[dict[str, Any]]) -> dict[str, int]:
+    """Compute stage counts dynamically from validated stage definitions."""
+    return {
+        "total": len(stages),
+        "agentic": sum(1 for stage in stages if stage["mode"] == "agentic"),
+        "deterministic": sum(1 for stage in stages if stage["mode"] == "deterministic"),
+        "human_gates": sum(1 for stage in stages if stage["human_gate"] == "required"),
+    }
+
+
 def workflow_view(store: ConfigStore) -> dict[str, Any]:
     """Workflow stages with status derived from `current_stage` (completed / active / pending)."""
     cfg = store.get("workflow_stages")
@@ -93,6 +103,7 @@ def workflow_view(store: ConfigStore) -> dict[str, Any]:
         "source_label": cfg["source_label"],
         "current_stage": cfg["current_stage"],
         "stages": stages,
+        "stage_summary": _stage_summary(stages),
         "hook_wiring": hook_wiring,
     }
 
