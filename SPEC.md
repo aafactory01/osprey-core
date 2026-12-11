@@ -316,6 +316,17 @@ error taxonomy.
 - tests/test_ac23_hook_wiring.py::test_workflow_hook_wiring_reflects_missing_files
 - tests/test_ac23_hook_wiring.py::test_workflow_hook_wiring_fails_closed_on_invalid_policy
 
+### AC-24 Referrer-Policy response header
+Every console HTTP response (200 HTML/API, 404 unknown routes, and 503 errors) carries `Referrer-Policy`
+loaded from `config/app_settings.json` (`server.referrer_policy`, value `"no-referrer"`, validated by
+`config/config_schema.json`, never hardcoded in Python). If `server.referrer_policy` is missing, blank,
+or schema-invalid, API and readiness routes fail closed with HTTP 503 and a structured error taxonomy;
+omitted only while `config/app_settings.json` has never loaded since startup (no inline default; retained once loaded).
+- tests/test_ac24_referrer_policy.py::test_referrer_policy_header_is_set_from_config
+- tests/test_ac24_referrer_policy.py::test_referrer_policy_header_present_on_404_and_503_errors
+- tests/test_ac24_referrer_policy.py::test_referrer_policy_invalid_config_fails_closed
+- tests/test_ac24_referrer_policy.py::test_referrer_policy_omitted_when_settings_never_loaded
+
 ## Out of scope
 
 - Live workflow tracking: stage progress and receipts are a labelled sample scenario.

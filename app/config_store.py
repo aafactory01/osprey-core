@@ -68,8 +68,12 @@ def _type_ok(value: Any, type_name: str) -> bool:
 def _check_bounds(value: Any, spec: dict[str, Any], path: str, errors: list[str]) -> None:
     if "enum" in spec and value not in spec["enum"]:
         errors.append(f"{path}: {value!r} is not one of {spec['enum']}")
-    if isinstance(value, str) and len(value) < spec.get("min_length", 0):
-        errors.append(f"{path}: string shorter than {spec['min_length']}")
+    if isinstance(value, str):
+        min_len = spec.get("min_length", 0)
+        if len(value.strip()) < min_len:
+            errors.append(f"{path}: string shorter than {min_len}")
+        if spec.get("header_value") and (not value.isascii() or not value.isprintable() or value != value.strip()):
+            errors.append(f"{path}: header value must be printable ASCII without surrounding whitespace")
     is_number = isinstance(value, (int, float)) and not isinstance(value, bool)
     if is_number and "min" in spec and value < spec["min"]:
         errors.append(f"{path}: {value} is below minimum {spec['min']}")
