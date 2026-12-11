@@ -40,6 +40,17 @@ sync with `config/cicd.json`, the DP-001 `stage_order`, and the roster in `confi
 
 ### S1_SPEC (agentic): spec and numbered acceptance criteria
 
+```yaml
+step_id: S1_SPEC
+title: Spec and numbered acceptance criteria
+execution: agentic
+owners: [core-coordinator, core-planner, core-spec-writer]
+entry_gate: "Outcome + Goal linked in task backend; no open S1 task for goal"
+exit_gate: "python -m pytest -q -p no:cacheprovider tests/test_honesty.py::test_spec_acceptance_criteria_are_numbered"
+human_gate: required
+max_attempts: 3
+```
+
 - Owners: core-coordinator, core-planner, core-spec-writer.
 - Entry: the request links to an Outcome and a Goal in the task backend. No open S1 task exists for the goal.
 - Work: write `SPEC.md` with numbered acceptance criteria (AC-01 to AC-NN) and a test plan.
@@ -47,6 +58,17 @@ sync with `config/cicd.json`, the DP-001 `stage_order`, and the roster in `confi
 - Human gate: core-coordinator approves the spec. The approval becomes a signed receipt.
 
 ### S2_TESTS (agentic): test suite mapped to the acceptance criteria
+
+```yaml
+step_id: S2_TESTS
+title: Test suite mapped to acceptance criteria
+execution: agentic
+owners: [core-qa-release-subcoord, core-tester]
+entry_gate: "S1 exit receipt verifies PASS (human-approved spec)"
+exit_gate: "python -m pytest -q -p no:cacheprovider tests/test_honesty.py::test_spec_acceptance_criteria_map_to_real_tests"
+human_gate: none
+max_attempts: 3
+```
 
 - Owners: core-qa-release-subcoord, core-tester.
 - Entry: the S1 exit receipt verifies PASS.
@@ -56,6 +78,17 @@ sync with `config/cicd.json`, the DP-001 `stage_order`, and the roster in `confi
 
 ### S3_BUILD (agentic): implementation and test convergence
 
+```yaml
+step_id: S3_BUILD
+title: Implementation and test convergence
+execution: agentic
+owners: [core-backend-subcoord, core-frontend-subcoord, core-api-builder, core-ui-builder, core-db-builder]
+entry_gate: "S2 exit receipt verifies PASS; each builder holds a disjoint file lease"
+exit_gate: "python -m pytest -q -p no:cacheprovider"
+human_gate: none
+max_attempts: 3
+```
+
 - Owners: core-backend-subcoord, core-frontend-subcoord, core-api-builder, core-ui-builder, core-db-builder.
 - Entry: the S2 exit receipt verifies PASS. Each builder holds a disjoint file lease.
 - Work: implement the spec until every test passes. Files stay at or under 400 lines. The AST
@@ -63,6 +96,17 @@ sync with `config/cicd.json`, the DP-001 `stage_order`, and the roster in `confi
 - Exit gate: `python -m pytest -q -p no:cacheprovider` (100% pass, including the LOC and AST gates).
 
 ### S4_VERIFY_QA (agentic): independent verification
+
+```yaml
+step_id: S4_VERIFY_QA
+title: Independent verification and QA council
+execution: agentic
+owners: [core-reviewer-gemini, core-reviewer-opus, core-reviewer-fable, core-iap-security]
+entry_gate: "S3 exit receipt verifies PASS at same commit; no QA agent built the change"
+exit_gate: "python3 qa/e2e_console.py <base_url> <out_dir> <label>"
+human_gate: none
+max_attempts: 3
+```
 
 - Owners: core-reviewer-gemini, core-reviewer-opus, core-reviewer-fable (the QA council) and
   core-iap-security (the security audit).
@@ -74,6 +118,19 @@ sync with `config/cicd.json`, the DP-001 `stage_order`, and the roster in `confi
 - Exit gate: `python3 qa/e2e_console.py <base_url> <out_dir> <label>` plus the three council receipts.
 
 ### S5_RELEASE_GATE (deterministic): Cloud Build CI and the release packet
+
+```yaml
+step_id: S5_RELEASE_GATE
+title: Cloud Build CI and immutable release packet
+execution: deterministic
+owners: [core-coordinator, core-iap-security]
+command: "python3 scripts/s5_release_gate.py --commit <HEAD sha>"
+entry_gate: "S4 council 3/3 PASS at release commit; tracked files clean"
+exit_gate: "python3 scripts/nightly_dream_evolver.py --out-root <scratch_dir>"
+human_gate: required
+bounce_to: "{unit-tests/docker-build/docker-push: S3_BUILD, guard-substitutions/container-smoke/release-packet: S4_VERIFY_QA}"
+max_attempts: 3
+```
 
 - Owners: core-coordinator, core-iap-security. Human gate: the release approval becomes a signed receipt.
 - Entry: the S4 council decision is 3 of 3 PASS at the release commit. Tracked files are clean.
@@ -87,6 +144,20 @@ sync with `config/cicd.json`, the DP-001 `stage_order`, and the roster in `confi
   (POST `/api/receipts/verify`), and the human release approval.
 
 ### S6_DEPLOY_CLOSE (deterministic): Cloud Deploy CD, IAP probe, and rollback
+
+```yaml
+step_id: S6_DEPLOY_CLOSE
+title: Cloud Deploy CD, IAP probe, and rollback
+execution: deterministic
+owners: [core-deployer]
+command: "python3 scripts/s6_deploy.py --packet .workflow/evidence/s5_release_packet.json"
+entry_gate: "S5 packet pins commit + @sha256 digest; human release approval PASS; WORKFLOW_STAGE=S6_DEPLOY_CLOSE"
+exit_gate: "python3 scripts/s6_exit.py --packet .workflow/evidence/s5_release_packet.json --report .workflow/evidence/s6_deploy_report.json"
+rollback_command: "python3 scripts/s6_rollback.py --execute"
+human_gate: none
+bounce_to: S3_BUILD
+max_attempts: 3
+```
 
 - Owner: core-deployer. Set `WORKFLOW_STAGE=S6_DEPLOY_CLOSE` for the guard.
 - Entry: the S5 packet pins the commit and the `@sha256` digest. The human release approval verifies PASS.
