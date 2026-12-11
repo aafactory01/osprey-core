@@ -1,6 +1,6 @@
 {
   "count": 13,
-  "exported_at": "2026-12-11T16:33:33Z",
+  "exported_at": "2026-12-11T22:44:12.192981Z",
   "schema": "osprey-core.templates-manifest/v1",
   "source": {
     "api": "/api/v1/templates",
@@ -34,12 +34,12 @@
       "scope": "project"
     },
     {
-      "contentHash": "sha256:cd031ee16db9260fc71992ede3c1891b716611bbc14eb50d2e806622633bfafa",
+      "contentHash": "sha256:623e7b6e0c063db2d8f571722b0d4ba1f300ecbf036ad5ed9b8bde1fb76ebc37",
       "files": [
         {
           "path": "agents.md",
-          "sha256": "f10a013e29278450ada855e44e7ff56f51e0bbda273368b78e3f7b4782cdf55d",
-          "size": 65164
+          "sha256": "7f90331260163f993622af0dbc2a8d8c5a32a8eb95e225f1a741e5b382c9ce6d",
+          "size": 66378
         },
         {
           "path": "scion-agent.yaml",

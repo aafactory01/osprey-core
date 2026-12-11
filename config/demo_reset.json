@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "repo": "aafactory01/osprey-core",
+  "project_slug": "osprey-core",
+  "baseline_tag": "demo-baseline-v1",
+  "main_branch": "main",
+  "remote_name": "origin",
+  "completed_issues": [29, 30, 31, 32, 33],
+  "completed_stage_labels": [
+    "stage:S1_SPEC",
+    "stage:S2_TESTS",
+    "stage:S3_BUILD",
+    "stage:S4_VERIFY_QA",
+    "stage:S5_RELEASE_GATE",
+    "stage:S6_DEPLOY_CLOSE"
+  ],
+  "uncompleted_issues": [35, 36, 37, 38, 39],
+  "uncompleted_default_labels": [
+    "enhancement",
+    "good first issue",
+    "stage:S1_SPEC"
+  ],
+  "completed_threads": [
+    "issue-29-ac23-hook-wiring",
+    "issue-30-ac24-referrer-policy",
+    "issue-31-ac25-request-id",
+    "issue-32-ac26-stage-summary",
+    "issue-33-ac27-demo-readme"
+  ],
+  "uncompleted_threads": [
+    "issue-35-cache-control",
+    "issue-36-uptime-seconds",
+    "issue-37-api-version",
+    "issue-38-permissions-policy",
+    "issue-39-health-security-headers"
+  ],
+  "preserved_factory_threads": [
+    "workflows",
+    "qa",
+    "dreamstore",
+    "dailies",
+    "product-owner",
+    "general"
+  ],
+  "protected_agents": [
+    "core-coordinator"
+  ],
+  "demo_branch_prefixes": [
+    "issue-35",
+    "issue-36",
+    "issue-37",
+    "issue-38",
+    "issue-39"
+  ],
+  "ephemeral_agent_prefixes": [
+    "issue-35",
+    "issue-36",
+    "issue-37",
+    "issue-38",
+    "issue-39",
+    "ac35-",
+    "ac36-",
+    "ac37-",
+    "ac38-",
+    "ac39-"
+  ],
+  "hub_url_env": "SCION_HUB_URL",
+  "hub_token_env": "SCION_HUB_TOKEN",
+  "http_timeout_seconds": 15,
+  "cmd_timeout_seconds": 30,
+  "ms_per_second": 1000,
+  "http_ok_min": 200,
+  "http_ok_max": 299,
+  "http_unauthorized": 401,
+  "http_forbidden": 403,
+  "http_not_found": 404,
+  "http_rate_limited": 429,
+  "http_server_error_min": 500,
+  "pr_list_limit": 100,
+  "running_phase": "running"
+}
