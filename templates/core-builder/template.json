@@ -4,10 +4,15 @@
     "default_harness_config": "antigravity",
     "detached": null,
     "env": {
-      "OSPREY_ROLE": "developer"
+      "OSPREY_ROLE": "builder"
     },
-    "image": "scion-antigravity@sha256:61aa04a0d58d66bada3c356a50e572351eabd0d3fe10a22f4c1ee59b53808489",
-    "model": "Gemini 4 Argon (High)",
+    "harness_config": "antigravity",
+    "image": "us-central1-docker.pkg.dev/gement02/osprey-scion/scion-antigravity@sha256:e4ed51edfff4f2fc1014184b749a8c50fead6a53f803e749a68d341bb029fc85",
+    "kubernetes": {
+      "namespace": "osprey-agents",
+      "serviceAccountName": "osprey-agents-ksa"
+    },
+    "model": "Gemini 4 Neon (High)",
     "resources": {
       "disk": "2Gi",
       "limits": {
@@ -21,7 +26,7 @@
     },
     "system_prompt": "system-prompt.md"
   },
-  "contentHash": "sha256:675e0f1234167697eb4d7bf9ae04e64ba08030b57e35d1a75e3e7a33278a5d1d",
+  "contentHash": "sha256:776d1097e01fdcae122ea0017acec85475f42728ea3a319e0fe1f16b352d6bda",
   "created": "2026-11-14T19:25:19.604946Z",
   "defaultHarnessConfig": "antigravity",
   "description": "osprey-core builder: S2_CODE implementation (API, UI, data, charts, rollout, SLO, observability) at <= 400 LOC per file",
@@ -30,20 +35,20 @@
     {
       "mode": null,
       "path": "agents.md",
-      "sha256": "54b2a832cb33b61c931b84c6c9292c2696d31311d5043c618d535661c44e6692",
-      "size": 1779
+      "sha256": "5add8c754a31142ab0e5d79066c9f6e123eae476d0c7b6935110247a43db0c8a",
+      "size": 21792
     },
     {
       "mode": null,
       "path": "scion-agent.yaml",
-      "sha256": "6a9d6ff448e4309390b1921481b2bd42250e483ecdace9961ca21e9eacb9f145",
-      "size": 527
+      "sha256": "f90a9601e1de8660447c51f69c0f65b9e250ee3506e62f5389ceb65c54466bf0",
+      "size": 793
     },
     {
       "mode": null,
       "path": "system-prompt.md",
-      "sha256": "5fe6f1c8a22ee5f1bce680c5021c842eaa1d0291709ad706c8379f74e7f53a24",
-      "size": 252
+      "sha256": "5de587522e24a7fa42726891e23132c03169a66b3a70c2a3069589ccd65abad8",
+      "size": 3101
     }
   ],
   "harness": "antigravity",
@@ -57,5 +62,5 @@
     "path": "/api/v1/templates/1707b956-974f-4cc5-95f6-c629f9406351"
   },
   "status": "active",
-  "updated": "2026-11-14T20:07:07.247906Z"
+  "updated": "2026-12-11T15:25:00.514125Z"
 }

@@ -1,13 +1,18 @@
 {
   "agentConfig": {
     "agent_instructions": "agents.md",
-    "default_harness_config": "antigravity",
+    "default_harness_config": "claude",
     "detached": null,
     "env": {
       "OSPREY_ROLE": "qa-tester"
     },
-    "image": "scion-antigravity@sha256:61aa04a0d58d66bada3c356a50e572351eabd0d3fe10a22f4c1ee59b53808489",
-    "model": "Gemini 4 Argon (High)",
+    "harness_config": "claude",
+    "image": "us-central1-docker.pkg.dev/gement02/osprey-scion/scion-claude@sha256:14b47a1ac0cbd84569ad99faeb3778e27e1dcf4005c3c7ade7c0d5277550c884",
+    "kubernetes": {
+      "namespace": "osprey-agents",
+      "serviceAccountName": "osprey-agents-ksa"
+    },
+    "model": "claude-opus-5-5@default",
     "resources": {
       "disk": "2Gi",
       "limits": {
@@ -21,32 +26,32 @@
     },
     "system_prompt": "system-prompt.md"
   },
-  "contentHash": "sha256:ad2f28c3c293bb482bd27ad54b3a7430c71d0b38511084f178ea5e07a5eda465",
+  "contentHash": "sha256:59adc24ad12a595c1b80d817af8d479a95eb345dfd5656ea0c87e835daf6d10d",
   "created": "2026-11-14T19:25:31.84934Z",
-  "defaultHarnessConfig": "antigravity",
+  "defaultHarnessConfig": "claude",
   "description": "osprey-core security auditor: IAP posture, container hardening, secret hygiene, least-privilege IAM",
   "displayName": "osprey-core Security Auditor",
   "files": [
     {
       "mode": null,
       "path": "agents.md",
-      "sha256": "78649fe93c0541587005dc3965581b6b7d83749e9c335d1d8db71b9b4fd38966",
-      "size": 1782
+      "sha256": "4aec6d8eb3acaf066b4f40825dfa15f0549377bc2734c5a8d372bd99fc63e074",
+      "size": 6317
     },
     {
       "mode": null,
       "path": "scion-agent.yaml",
-      "sha256": "ccfd8f9d5175fd09d05016461ef83f3e3146dfc8f479b23c58d11eb74e6ab375",
-      "size": 513
+      "sha256": "bdbbb354efae842e6ca99b327c98a3bc8f1a1229aef8ddc765213c4decdbf0a5",
+      "size": 780
     },
     {
       "mode": null,
       "path": "system-prompt.md",
-      "sha256": "ef41af3c02a20d218f6a5bcf301b178effa933aae15ba81fb621487bafad9550",
-      "size": 261
+      "sha256": "da2ac1df79549266cf417711e568aca1c1a1648d4d20fea8440a530d0f82bb8f",
+      "size": 991
     }
   ],
-  "harness": "antigravity",
+  "harness": "claude",
   "id": "8975b7b9-c3a2-4a0a-9248-e5090163ef99",
   "name": "core-security-auditor",
   "scope": "project",
@@ -57,5 +62,5 @@
     "path": "/api/v1/templates/8975b7b9-c3a2-4a0a-9248-e5090163ef99"
   },
   "status": "active",
-  "updated": "2026-11-14T20:07:07.247906Z"
+  "updated": "2026-12-11T15:25:39.91157Z"
 }

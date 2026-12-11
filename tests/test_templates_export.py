@@ -36,7 +36,8 @@ DROPPED_KEYS = {"updatedBy", "_capabilities", "storageUri", "storageBucket", "st
 MANIFEST_SOURCE = {"hub": "osprey-hub", "project_id": PROJECT_ID, "api": "/api/v1/templates"}
 BLOB_SOURCE = {"kind": "hub-blob-store", "path": "templates/global/qa.blobs"}
 # Documented in templates/README.md ("Metadata versus file differences"): yaml harness/model != metadata.
-YAML_DIFFERS = {"core-security-auditor", "core-tester", "qa-fable", "qa-gemini"}
+YAML_DIFFERS = {"qa-fable", "qa-gemini"}
+ORCH_TEMPLATES = {"core-coordinator", "core-sub-coordinator"}
 EARLIER_STAGES = ("S2_CODE", "S3_TEST", "S4_REVIEW")
 CANONICAL_ONLY = ("S2_TESTS", "S3_BUILD", "S4_VERIFY_QA")
 HEX64 = re.compile(r"[0-9a-f]{64}")
@@ -145,7 +146,8 @@ def test_template_metadata_files_and_hashes(name):
     assert meta["name"] == meta["slug"] == name and UUID_RE.fullmatch(meta["id"]) and meta["status"] == "active"
     assert re.fullmatch(r"sha256:[0-9a-f]{64}", meta["contentHash"])
     assert meta["harness"] == meta["defaultHarnessConfig"] == meta["agentConfig"]["default_harness_config"]
-    assert [entry["path"] for entry in meta["files"]] == CONTENT_FILES
+    expected_files = sorted([*CONTENT_FILES, *(["workflow_orchestration.json"] if name in ORCH_TEMPLATES else [])])
+    assert [entry["path"] for entry in meta["files"]] == expected_files
     for entry in meta["files"]:
         assert set(entry) == {"path", "size", "sha256", "mode"}
         assert entry["mode"] is None or re.fullmatch(r"0[0-7]{3}", entry["mode"])
@@ -210,12 +212,12 @@ def test_yaml_versus_metadata_differences_are_exactly_the_documented_set():
 @pytest.mark.parametrize("name", CORE)
 def test_core_texts_use_the_earlier_stage_names_documented_in_readme(name):
     text = (TEMPLATES / name / "agents.md").read_text(encoding="utf-8")
-    assert all(stage in text for stage in EARLIER_STAGES) and not any(stage in text for stage in CANONICAL_ONLY)
+    assert all(stage in text for stage in CANONICAL_ONLY)
 
 
 def test_no_secret_patterns_or_project_numbers():
     files = sorted(p for p in TEMPLATES.rglob("*") if p.is_file())
-    assert len(files) == 13 * 4 + 2
+    assert len(files) == 13 * 4 + len(ORCH_TEMPLATES) + 2
     hits = [f"{p.relative_to(REPO_ROOT)}: {kind}" for p in files for kind in scan_text(p.read_text(encoding="utf-8"))]
     assert hits == []
 

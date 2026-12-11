@@ -11,3 +11,9 @@ resources:
   disk: 2Gi
 env:
   OSPREY_ROLE: qa-tester
+harness_config: claude
+harness_auth: vertex-ai
+image: us-central1-docker.pkg.dev/gement02/osprey-scion/scion-claude@sha256:14b47a1ac0cbd84569ad99faeb3778e27e1dcf4005c3c7ade7c0d5277550c884
+kubernetes:
+  namespace: osprey-agents
+  serviceAccountName: osprey-agents-ksa

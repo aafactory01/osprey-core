@@ -1,6 +1,6 @@
 {
   "count": 13,
-  "exported_at": "2026-11-14T22:10:54Z",
+  "exported_at": "2026-12-11T16:33:33Z",
   "schema": "osprey-core.templates-manifest/v1",
   "source": {
     "api": "/api/v1/templates",
@@ -9,252 +9,262 @@
   },
   "templates": [
     {
-      "contentHash": "sha256:675e0f1234167697eb4d7bf9ae04e64ba08030b57e35d1a75e3e7a33278a5d1d",
+      "contentHash": "sha256:776d1097e01fdcae122ea0017acec85475f42728ea3a319e0fe1f16b352d6bda",
       "files": [
         {
           "path": "agents.md",
-          "sha256": "54b2a832cb33b61c931b84c6c9292c2696d31311d5043c618d535661c44e6692",
-          "size": 1779
+          "sha256": "5add8c754a31142ab0e5d79066c9f6e123eae476d0c7b6935110247a43db0c8a",
+          "size": 21792
         },
         {
           "path": "scion-agent.yaml",
-          "sha256": "6a9d6ff448e4309390b1921481b2bd42250e483ecdace9961ca21e9eacb9f145",
-          "size": 527
+          "sha256": "f90a9601e1de8660447c51f69c0f65b9e250ee3506e62f5389ceb65c54466bf0",
+          "size": 793
         },
         {
           "path": "system-prompt.md",
-          "sha256": "5fe6f1c8a22ee5f1bce680c5021c842eaa1d0291709ad706c8379f74e7f53a24",
-          "size": 252
+          "sha256": "5de587522e24a7fa42726891e23132c03169a66b3a70c2a3069589ccd65abad8",
+          "size": 3101
         }
       ],
       "harness": "antigravity",
       "id": "1707b956-974f-4cc5-95f6-c629f9406351",
-      "model": "Gemini 4 Argon (High)",
+      "model": "Gemini 4 Neon (High)",
       "name": "core-builder",
       "scope": "project"
     },
     {
-      "contentHash": "sha256:6db622ae63f463729f26cc74b44aabd0e6f0947e3cda2b2ce44b075a95c156f3",
+      "contentHash": "sha256:cd031ee16db9260fc71992ede3c1891b716611bbc14eb50d2e806622633bfafa",
       "files": [
         {
           "path": "agents.md",
-          "sha256": "f017890779a5e903ffa576ce888c0af41862817a391b4378070bc76c59753121",
-          "size": 1983
+          "sha256": "f10a013e29278450ada855e44e7ff56f51e0bbda273368b78e3f7b4782cdf55d",
+          "size": 65164
         },
         {
           "path": "scion-agent.yaml",
-          "sha256": "eb89fb21a70f0a4a89a723bd74fae178826ebf2b39307169f87eee019c0d10ef",
-          "size": 536
+          "sha256": "0981cd3e3552df2a9d824cccefd9456ac328e62eb49770e1aff006bf612d0db4",
+          "size": 820
         },
         {
           "path": "system-prompt.md",
-          "sha256": "c872947f1d6257dd76601bcd04bd4187662d33096e268b8d557971e77e94091d",
-          "size": 258
+          "sha256": "d5d0c0106577bce16baa63b2226f3eabef533e4b299ad8745dd95fc4977c6e6a",
+          "size": 7769
+        },
+        {
+          "path": "workflow_orchestration.json",
+          "sha256": "9da2bb8f8ef5eec355e05f0291433623e2aa3b7a2af393dd0ffa6c5a8a2a30a4",
+          "size": 8763
         }
       ],
       "harness": "antigravity",
       "id": "d3cf1e68-e505-4ce4-951c-f487b08728ce",
-      "model": "Gemini 4 Argon (High)",
+      "model": "Gemini 4 Neon (High)",
       "name": "core-coordinator",
       "scope": "project"
     },
     {
-      "contentHash": "sha256:186834b9a5b3615ff2cb56030db8c78b2655b0a4c5d956bc741af5cad956f3ef",
+      "contentHash": "sha256:46029266a1bcb4178d655dce1421f9ba240d460162af1f8fbff6799095c11764",
       "files": [
         {
           "path": "agents.md",
-          "sha256": "7c9b0249c416944a4871b6e1923ca50f6a8f493a8e710c6c9380ae8cf472b313",
-          "size": 1754
+          "sha256": "5ebe58b8642ce1c5ca7b16bf4ed333129fdfb7454800d3b659ed60dcd022a378",
+          "size": 5041
         },
         {
           "path": "scion-agent.yaml",
-          "sha256": "4b49bdf76d593c9c331d2eddf0236ee15ced8f9ad2c16a9213034ccfd1ce6187",
-          "size": 516
+          "sha256": "bdd34941a4f28b2f8934d4e02cb8a05dffd196201fe548629191ce76f9d2eb94",
+          "size": 792
         },
         {
           "path": "system-prompt.md",
-          "sha256": "28ca61cb4371b0fbd1127b5200e1f1ead9883ced02b1a91b67eba739c8153f29",
-          "size": 253
+          "sha256": "093b598779fb618c739b23008923701f93e567a82b24c002a13640e7c87bce0e",
+          "size": 780
         }
       ],
       "harness": "antigravity",
       "id": "69fbfbf7-3be2-4c47-99fc-1b473b8283e6",
-      "model": "Gemini 4 Argon (High)",
+      "model": "Gemini 4 Neon (High)",
       "name": "core-deployer",
       "scope": "project"
     },
     {
-      "contentHash": "sha256:5bb4777030f363937728eb3c5a5a60c50c7d268b131405c090682d338aa5ea56",
+      "contentHash": "sha256:14bde816a04ec3bc1d1c60322f4cfb5d425b8a3861d2bb4a0944f30e62249ca6",
       "files": [
         {
           "path": "agents.md",
-          "sha256": "723bdb8d195805dd32d239928e4822485e8554fb869f6b6ab83f7874923c99d0",
-          "size": 1730
+          "sha256": "2ebb208e87c85500752942b8e7f2be38512e72ab9ada9fdc6332f1ae5749ef75",
+          "size": 8242
         },
         {
           "path": "scion-agent.yaml",
-          "sha256": "35cfa8cbcee1eac1620444b774cbe0f8586222b39c5f4fd9f474e5bf92781f44",
-          "size": 498
+          "sha256": "05206044f203fe0406caef1869a70ae129499bf9c86024a89747c533cd8c0e17",
+          "size": 778
         },
         {
           "path": "system-prompt.md",
-          "sha256": "4d7894f056eff045b13a2bf9a49edde911a03425eae633dc9fda74c5c67984dd",
-          "size": 256
+          "sha256": "01f1f1f5572ab6a0d0c09d50f69cd56d7c21142624647f6ac9dd31f7c788f7cc",
+          "size": 783
         }
       ],
       "harness": "antigravity",
       "id": "0b1db3d8-a7a6-4131-86ea-e49fcb89c36d",
-      "model": "Gemini 4 Argon (High)",
+      "model": "Gemini 4 Hydrogen (High)",
       "name": "core-docs-writer",
       "scope": "project"
     },
     {
-      "contentHash": "sha256:e5391d4c4f83c58185e89e3aa4bd530af0e5bf47f1e7a8529b39abaf6cd63a99",
+      "contentHash": "sha256:ee6240072d14e8780948dc2fcc2225bd967b7b17e1dab70a577dc0bd4b343864",
       "files": [
         {
           "path": "agents.md",
-          "sha256": "1e3f40466858cd424160ce5fd97236287fe76824f7cbe22d7e3350e7f864afc5",
-          "size": 1662
+          "sha256": "874c169efcb2c5c67b4150f2dfece2e8395c601679a5aa5e04f9aede8c66b4ca",
+          "size": 4949
         },
         {
           "path": "scion-agent.yaml",
-          "sha256": "b7bdf3e6acc018a08b98fdb0f7494ddc1d5e13a31aeaa31fca4a1f904b22bb88",
-          "size": 496
+          "sha256": "f5196a22c6b984ab5c3aadc924fb2c2a4c4e56d9b9d53767d349f9fd39043d35",
+          "size": 772
         },
         {
           "path": "system-prompt.md",
-          "sha256": "b479b602fed746d0431113d91693d2c7d46863c7b15afcb87591db54f73a15f8",
-          "size": 247
+          "sha256": "b5e3d6eff0aa35f9fe31ccb22c627d38b7253989ed295c8f30dcc9f84cb537c5",
+          "size": 774
         }
       ],
       "harness": "antigravity",
       "id": "23c6d55b-85c2-41ef-af42-d8a0b8c71ac1",
-      "model": "Gemini 4 Argon (High)",
+      "model": "Gemini 4 Neon (High)",
       "name": "core-planner",
       "scope": "project"
     },
     {
-      "contentHash": "sha256:e5494689ad6363fe902d19ddab6927c2669e397bf6e7ef16b5f60b5b5ef339f4",
+      "contentHash": "sha256:fe471d1b2406ad3bdd2d4b5dd5761195f3e6e0b8c68c6c210db9283ffde56276",
       "files": [
         {
           "path": "agents.md",
-          "sha256": "a7af4bd64881b5d5414d1ea9d3775f9ea1942de61d2f0b798a1c51b85cc0a31d",
-          "size": 1701
+          "sha256": "ee516ced108907937c484956923a912f4a80adf184bd8600b7dcf315e13e2a19",
+          "size": 13380
         },
         {
           "path": "scion-agent.yaml",
-          "sha256": "4959d07a25294913c34f3e3ef580237285a7bedf8e79a0c83d29409218c4a5cf",
-          "size": 505
+          "sha256": "8a26a52c366cfdce03970847509a81f9489e103603b36ffacf91c0f8e833cfde",
+          "size": 835
         },
         {
           "path": "system-prompt.md",
-          "sha256": "87d29d5c10fbb06d6839619ba368a48f8823eeed14c7fd2e24ba0a186c04112a",
-          "size": 253
+          "sha256": "29eef5cc6fec06f5122d9098c02b7fc5ee91a0d74a2cd78bdb21fada7de79c7f",
+          "size": 2522
         }
       ],
       "harness": "antigravity",
       "id": "730e4d22-0a28-4fd7-b942-291a8a880d1d",
-      "model": "Gemini 4 Argon (High)",
+      "model": "Gemini 4 Neon (High)",
       "name": "core-reviewer",
       "scope": "project"
     },
     {
-      "contentHash": "sha256:ad2f28c3c293bb482bd27ad54b3a7430c71d0b38511084f178ea5e07a5eda465",
+      "contentHash": "sha256:59adc24ad12a595c1b80d817af8d479a95eb345dfd5656ea0c87e835daf6d10d",
       "files": [
         {
           "path": "agents.md",
-          "sha256": "78649fe93c0541587005dc3965581b6b7d83749e9c335d1d8db71b9b4fd38966",
-          "size": 1782
+          "sha256": "4aec6d8eb3acaf066b4f40825dfa15f0549377bc2734c5a8d372bd99fc63e074",
+          "size": 6317
         },
         {
           "path": "scion-agent.yaml",
-          "sha256": "ccfd8f9d5175fd09d05016461ef83f3e3146dfc8f479b23c58d11eb74e6ab375",
-          "size": 513
+          "sha256": "bdbbb354efae842e6ca99b327c98a3bc8f1a1229aef8ddc765213c4decdbf0a5",
+          "size": 780
         },
         {
           "path": "system-prompt.md",
-          "sha256": "ef41af3c02a20d218f6a5bcf301b178effa933aae15ba81fb621487bafad9550",
-          "size": 261
+          "sha256": "da2ac1df79549266cf417711e568aca1c1a1648d4d20fea8440a530d0f82bb8f",
+          "size": 991
         }
       ],
-      "harness": "antigravity",
+      "harness": "claude",
       "id": "8975b7b9-c3a2-4a0a-9248-e5090163ef99",
-      "model": "Gemini 4 Argon (High)",
+      "model": "claude-opus-5-5@default",
       "name": "core-security-auditor",
       "scope": "project"
     },
     {
-      "contentHash": "sha256:38c50dfad9b70e873f64d95dfff7e7f9ef8c73a99811ad277fee0825128b9ab1",
+      "contentHash": "sha256:459392d9fe7ca7a125b5265f34fdf9e06af36a2c909a7ec91d0d5ef0e174e77c",
       "files": [
         {
           "path": "agents.md",
-          "sha256": "846ea59f2009ff4dcce6398066acbb8fb94e66a0790d9172f21e04397539e87c",
-          "size": 1696
+          "sha256": "baa3a61b1b761eec669ed10b069c610a577bb536e6d355d2104f2df8ccb1ba27",
+          "size": 4983
         },
         {
           "path": "scion-agent.yaml",
-          "sha256": "1830f7597bf96edac25ce941cf83f94c2f7ae4cf2980a80fe6036832a11313df",
-          "size": 502
+          "sha256": "117d44fa68b58d35194538396bf1797a3d7a807bd8aee96f3bd7d54e622fda5b",
+          "size": 778
         },
         {
           "path": "system-prompt.md",
-          "sha256": "7ffb00148d7e2e40aa425761729bd82e8a09401410ba0f75dd182b665898e585",
-          "size": 251
+          "sha256": "52ee5a1a0de1a55de23f3ce106982fe9fd8c9166ffe94eec42c90900fb265023",
+          "size": 778
         }
       ],
       "harness": "antigravity",
       "id": "978d3c11-6ad9-4c64-9ab9-0f5f1adc263b",
-      "model": "Gemini 4 Argon (High)",
+      "model": "Gemini 4 Neon (High)",
       "name": "core-spec-writer",
       "scope": "project"
     },
     {
-      "contentHash": "sha256:dd8af2a630c19d84fc4e3a61d8eb80f9365ac992d0d15d7eec31496294b90cc8",
+      "contentHash": "sha256:7b681f4987ea203be4c9f5f0204bf3301962267e749ac2c32c34384fb89d302c",
       "files": [
         {
           "path": "agents.md",
-          "sha256": "a576a3b606010b5e7d29271547802684776a5a0e8e8ffc8b8b420f29effadda6",
-          "size": 1843
+          "sha256": "99f4846b4ef28852f4102a5354ce368e1b571acabf6484174ece2dc16da0f20f",
+          "size": 18710
         },
         {
           "path": "scion-agent.yaml",
-          "sha256": "3123206bcbe3b8b7e71248c28b6d5e67e2e65dce5c271c6c774283856ecfcb34",
-          "size": 507
+          "sha256": "e4cdd5627d7c7c6cf25bf532919049719c69cbc94dc65b0b34d557155ad90622",
+          "size": 875
         },
         {
           "path": "system-prompt.md",
-          "sha256": "b145369cf7ce1048bc59daff52fe74347f1c0a9eca2e49fb793e511f0760943b",
-          "size": 255
+          "sha256": "51d0a42cbd5fd4cb0ca32a9c03d2785e44a401efa14c51ae81a946bb6ad120dd",
+          "size": 3848
+        },
+        {
+          "path": "workflow_orchestration.json",
+          "sha256": "9da2bb8f8ef5eec355e05f0291433623e2aa3b7a2af393dd0ffa6c5a8a2a30a4",
+          "size": 8763
         }
       ],
       "harness": "antigravity",
       "id": "3c94e2d4-e3ce-42ce-b80f-a4f3aaa5805a",
-      "model": "Gemini 4 Argon (High)",
+      "model": "Gemini 4 Neon (High)",
       "name": "core-sub-coordinator",
       "scope": "project"
     },
     {
-      "contentHash": "sha256:3ebaf568bd8f489b38a16ce5ce8b56d7ff69079cebb34f1d9ef4cc8b74e544bd",
+      "contentHash": "sha256:c30abb5de708bf482700816ad25b574463a4b3ad434befcb4858fde605d4e140",
       "files": [
         {
           "path": "agents.md",
-          "sha256": "7b992eee5d0ee340b82123abd486c6e0584e1245455c951ba4307e879bce4822",
-          "size": 1698
+          "sha256": "473faaef9970246400ed660d2e24b42bf408bc41f7a7f6f7ff00c00a7c7e30db",
+          "size": 6233
         },
         {
           "path": "scion-agent.yaml",
-          "sha256": "154bcaedfd2a07d8404a55e123524b23d96ad9d91071fa83465e73913b7922e4",
-          "size": 490
+          "sha256": "9b97f455b4f517aa26834b23215220d90348ecfc277bc2e7234eb90313ef24b7",
+          "size": 757
         },
         {
           "path": "system-prompt.md",
-          "sha256": "f32becf232f6dfdc5e908ae484c78c02c005d4ddb377c8c3f8b370f0fb57a95e",
-          "size": 251
+          "sha256": "1590164f36ee932b4fdf099cc8593e247cca4755a87cc16f04da9c384dc875e7",
+          "size": 981
         }
       ],
-      "harness": "antigravity",
+      "harness": "claude",
       "id": "aeb52e58-14d3-4513-a516-1016384e01f5",
-      "model": "Gemini 4 Argon (High)",
+      "model": "claude-opus-5-5@default",
       "name": "core-tester",
       "scope": "project"
     },

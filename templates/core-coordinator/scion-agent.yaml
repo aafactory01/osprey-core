@@ -1,13 +1,19 @@
-# osprey-core project template "coordinator" (lane C1). Only this file is parsed; content files are referenced by name.
+# Factory Osprey — role template "coordinator" (explicit image, harness_auth, and bounded resources from onboarding_template_integrity.json)
 schema_version: "1"
-description: "osprey-core coordinator: routes S1_SPEC..S6_DEPLOY_CLOSE, delegates to sub-coordinators, verifies, reports; never implements"
+description: "Factory Osprey coordinator — plans in farmtable, delegates to role agents, verifies, reports; never implements"
 agent_instructions: agents.md
 system_prompt: system-prompt.md
 default_harness_config: antigravity
-model: "Gemini 4 Argon (High)"
+harness_config: antigravity
+harness_auth: vertex-ai
+image: us-central1-docker.pkg.dev/gement02/osprey-scion/scion-antigravity@sha256:e4ed51edfff4f2fc1014184b749a8c50fead6a53f803e749a68d341bb029fc85
+model: "Gemini 4 Neon (High)"
 resources:
   requests: {cpu: 500m, memory: 1Gi}
-  limits: {cpu: 500m, memory: 1Gi}
+  limits: {cpu: 2, memory: 2Gi}
   disk: 2Gi
+kubernetes:
+  namespace: osprey-agents
+  serviceAccountName: osprey-agents-ksa
 env:
   OSPREY_ROLE: coordinator

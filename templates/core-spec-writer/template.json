@@ -6,8 +6,13 @@
     "env": {
       "OSPREY_ROLE": "lead"
     },
-    "image": "scion-antigravity@sha256:61aa04a0d58d66bada3c356a50e572351eabd0d3fe10a22f4c1ee59b53808489",
-    "model": "Gemini 4 Argon (High)",
+    "harness_config": "antigravity",
+    "image": "us-central1-docker.pkg.dev/gement02/osprey-scion/scion-antigravity@sha256:e4ed51edfff4f2fc1014184b749a8c50fead6a53f803e749a68d341bb029fc85",
+    "kubernetes": {
+      "namespace": "osprey-agents",
+      "serviceAccountName": "osprey-agents-ksa"
+    },
+    "model": "Gemini 4 Neon (High)",
     "resources": {
       "disk": "2Gi",
       "limits": {
@@ -21,7 +26,7 @@
     },
     "system_prompt": "system-prompt.md"
   },
-  "contentHash": "sha256:38c50dfad9b70e873f64d95dfff7e7f9ef8c73a99811ad277fee0825128b9ab1",
+  "contentHash": "sha256:459392d9fe7ca7a125b5265f34fdf9e06af36a2c909a7ec91d0d5ef0e174e77c",
   "created": "2026-11-14T19:25:15.357184Z",
   "defaultHarnessConfig": "antigravity",
   "description": "osprey-core spec writer: S1_SPEC API contracts, config schemas and numbered acceptance criteria",
@@ -30,20 +35,20 @@
     {
       "mode": null,
       "path": "agents.md",
-      "sha256": "846ea59f2009ff4dcce6398066acbb8fb94e66a0790d9172f21e04397539e87c",
-      "size": 1696
+      "sha256": "baa3a61b1b761eec669ed10b069c610a577bb536e6d355d2104f2df8ccb1ba27",
+      "size": 4983
     },
     {
       "mode": null,
       "path": "scion-agent.yaml",
-      "sha256": "1830f7597bf96edac25ce941cf83f94c2f7ae4cf2980a80fe6036832a11313df",
-      "size": 502
+      "sha256": "117d44fa68b58d35194538396bf1797a3d7a807bd8aee96f3bd7d54e622fda5b",
+      "size": 778
     },
     {
       "mode": null,
       "path": "system-prompt.md",
-      "sha256": "7ffb00148d7e2e40aa425761729bd82e8a09401410ba0f75dd182b665898e585",
-      "size": 251
+      "sha256": "52ee5a1a0de1a55de23f3ce106982fe9fd8c9166ffe94eec42c90900fb265023",
+      "size": 778
     }
   ],
   "harness": "antigravity",
@@ -57,5 +62,5 @@
     "path": "/api/v1/templates/978d3c11-6ad9-4c64-9ab9-0f5f1adc263b"
   },
   "status": "active",
-  "updated": "2026-11-14T20:07:07.247906Z"
+  "updated": "2026-12-11T15:25:42.448729Z"
 }
