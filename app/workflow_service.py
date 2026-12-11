@@ -18,6 +18,7 @@ _LOAD_LOCK = threading.Lock()
 STAGE_COMPLETED = "completed"
 STAGE_ACTIVE = "active"
 STAGE_PENDING = "pending"
+_HOOK_WIRING_KEYS = ("claude_settings_present", "gemini_settings_present", "guard_script_present")
 
 
 def load_task_backend_module(path: Path = _MODULE_PATH) -> ModuleType:
@@ -39,6 +40,35 @@ def load_task_backend_module(path: Path = _MODULE_PATH) -> ModuleType:
         return module
 
 
+def _resolve_hook_wiring(store: ConfigStore, wiring_paths: dict[str, str], active_version: str) -> dict[str, Any]:
+    """Validate hook_wiring_paths keys and containment under store.root, failing closed on errors."""
+    if set(wiring_paths) != set(_HOOK_WIRING_KEYS):
+        raise ConfigError("CONFIG_SCHEMA", "config/workflow_stages.json", "hook_wiring_paths keys must match schema")
+    result: dict[str, Any] = {}
+    for key in _HOOK_WIRING_KEYS:
+        raw = Path(wiring_paths[key])
+        if raw.is_absolute():
+            raise ConfigError("CONFIG_SCHEMA", "config/workflow_stages.json", f"hook_wiring_paths.{key} must be relative")
+        try:
+            root = store.root.resolve()
+            candidate = (root / raw).resolve()
+            if not candidate.is_relative_to(root):
+                raise ConfigError(
+                    "CONFIG_SCHEMA",
+                    "config/workflow_stages.json",
+                    f"hook_wiring_paths.{key} escapes repository root",
+                )
+            result[key] = candidate.is_file()
+        except OSError as exc:
+            raise ConfigError(
+                "CONFIG_UNREADABLE",
+                "config/workflow_stages.json",
+                f"cannot inspect hook_wiring_paths.{key}: {exc}",
+            ) from exc
+    result["active_policy_version"] = active_version
+    return result
+
+
 def workflow_view(store: ConfigStore) -> dict[str, Any]:
     """Workflow stages with status derived from `current_stage` (completed / active / pending)."""
     cfg = store.get("workflow_stages")
@@ -54,11 +84,7 @@ def workflow_view(store: ConfigStore) -> dict[str, Any]:
         status = STAGE_COMPLETED if index < current else STAGE_ACTIVE if index == current else STAGE_PENDING
         stages.append({**stage, "position": index + 1, "status": status,
                        "mode_description": cfg["mode_descriptions"][stage["mode"]]})
-    hook_wiring: dict[str, Any] = {
-        key: (store.root / relpath).is_file()
-        for key, relpath in cfg["hook_wiring_paths"].items()
-    }
-    hook_wiring["active_policy_version"] = policy["active_version"]
+    hook_wiring = _resolve_hook_wiring(store, cfg["hook_wiring_paths"], policy["active_version"])
     return {
         "workflow_id": cfg["workflow_id"],
         "version": cfg["version"],

@@ -95,6 +95,22 @@ def _numeric_wiring_path(doc: dict) -> None:
     doc["hook_wiring_paths"] = {key: 7 for key in paths} if isinstance(paths, dict) and paths else []
 
 
+def _absolute_wiring_path(doc: dict) -> None:
+    doc["hook_wiring_paths"]["claude_settings_present"] = "/etc/passwd"
+
+
+def _traversal_wiring_path(doc: dict) -> None:
+    doc["hook_wiring_paths"]["claude_settings_present"] = "../../etc/passwd"
+
+
+def _extra_wiring_key(doc: dict) -> None:
+    doc["hook_wiring_paths"]["extra_key"] = ".claude/settings.json"
+
+
+def _shadow_active_version_key(doc: dict) -> None:
+    doc["hook_wiring_paths"]["active_policy_version"] = ".claude/settings.json"
+
+
 FAULTS: list[tuple[str, str, Callable[[dict], None] | str | None]] = [
     ("policy-missing", POLICY, None),
     ("policy-malformed", POLICY, '{"active_version": '),
@@ -106,6 +122,10 @@ FAULTS: list[tuple[str, str, Callable[[dict], None] | str | None]] = [
     ("stages-no-wiring-paths", STAGES, _drop_wiring_paths),
     ("stages-string-wiring-paths", STAGES, _string_wiring_paths),
     ("stages-numeric-wiring-path", STAGES, _numeric_wiring_path),
+    ("stages-absolute-wiring-path", STAGES, _absolute_wiring_path),
+    ("stages-traversal-wiring-path", STAGES, _traversal_wiring_path),
+    ("stages-extra-wiring-key", STAGES, _extra_wiring_key),
+    ("stages-shadow-version-key", STAGES, _shadow_active_version_key),
 ]
 
 
@@ -126,3 +146,20 @@ def test_workflow_hook_wiring_fails_closed_on_invalid_policy(temp_root, temp_cli
 
     rewrite(path, saved)
     _hook_wiring(temp_client.get("/api/workflow"))
+
+
+def test_workflow_hook_wiring_fails_closed_on_oserror(temp_root, temp_client, monkeypatch):
+    _copy_hook_files(temp_root)
+    assert temp_client.get("/api/workflow").status_code == 200
+    real_is_file = Path.is_file
+    resolved_root = temp_root.resolve()
+
+    def _fail_is_file(self: Path) -> bool:
+        if self.is_relative_to(resolved_root) and self.name == "settings.json":
+            raise PermissionError("simulated permission denied")
+        return real_is_file(self)
+
+    monkeypatch.setattr(Path, "is_file", _fail_is_file)
+    resp = temp_client.get("/api/workflow")
+    _assert_fail_closed(resp, STAGES)
+    assert resp.get_json()["error"]["taxonomy"] == "CONFIG_UNREADABLE"
