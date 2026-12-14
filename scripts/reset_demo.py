@@ -223,13 +223,12 @@ def _resolve_project_id(hub: HubClient, slug: str) -> str:
 
 
 def _thread_message_count(hub: HubClient, thread: dict[str, Any]) -> int:
-    if isinstance(thread.get("messageCount"), int):
-        return int(thread["messageCount"])
+    hint = int(thread["messageCount"]) if isinstance(thread.get("messageCount"), int) else 0
     doc = hub.request("GET", f"/api/v1/chat/conversations/{thread.get('id', '')}/messages?limit=1")
-    if isinstance(doc, dict) and isinstance(doc.get("totalCount"), int):
-        return int(doc["totalCount"])
     msgs = doc.get("messages", doc) if isinstance(doc, dict) else doc
-    return len(msgs) if isinstance(msgs, list) else 0
+    msg_len = len(msgs) if isinstance(msgs, list) else 0
+    total = int(doc["totalCount"]) if isinstance(doc, dict) and isinstance(doc.get("totalCount"), int) else 0
+    return max(hint, total, msg_len)
 
 
 def _step_hub_threads(cfg: dict[str, Any], hub: HubClient, project_id: str, confirm: bool) -> dict[str, Any]:
