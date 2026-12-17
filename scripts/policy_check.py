@@ -139,6 +139,12 @@ def apply_local_override(golden: Mapping[str, Any], override: Any) -> dict[str, 
     return eff
 
 
+def _normalize_labels(raw_labels: Any) -> list[str]:
+    if not isinstance(raw_labels, list):
+        return []
+    return list(dict.fromkeys(x.strip() for x in raw_labels if isinstance(x, str) and x.strip()))
+
+
 def compute_effective_receipts(policy: Mapping[str, Any], playbook_name: str, labels: list[str]) -> list[str]:
     pb = policy["playbooks"].get(playbook_name)
     if not isinstance(pb, dict):
@@ -146,7 +152,7 @@ def compute_effective_receipts(policy: Mapping[str, Any], playbook_name: str, la
     required = list(pb.get("required_receipts", []))
     ratchet_set = set(policy.get("strictness_ratchet_labels", []))
     ratchet_map = policy.get("ratchet_added_receipts", {})
-    for label in labels:
+    for label in _normalize_labels(labels):
         if label in ratchet_set:
             for rec in ratchet_map.get(label, []):
                 if rec not in required:
@@ -307,7 +313,7 @@ def evaluate_packet(
     note("linked_issue_and_rationale", ok_issue, detail_issue)
     issue_obj = packet.get("issue") if isinstance(packet.get("issue"), dict) else {}
     labels = issue_obj.get("labels", packet.get("labels", []))
-    label_list = [x.strip() for x in labels if isinstance(x, str) and x.strip()] if isinstance(labels, list) else []
+    label_list = _normalize_labels(labels)
     required_receipts = compute_effective_receipts(effective, playbook, label_list) if ok_issue else []
     pb_cfg = effective["playbooks"].get(playbook, {}) if ok_issue else {}
 

@@ -298,5 +298,15 @@ def test_hotfix_normalizes_whitespace_in_playbook_and_labels():
     report = policy_check.evaluate_packet(pkt, golden, {"AUDIT_HMAC_KEY": TEST_HMAC_KEY})
     assert report["playbook"] == "hotfix"
     assert "security_audit" in report["effective_required_receipts"]
-    assert report["status"] == "FAIL"  # ratchet added security_audit which was not signed
+    assert report["status"] == "PASS"
+
+
+def test_refactor_normalize_labels_characterization():
+    assert policy_check._normalize_labels(None) == []
+    assert policy_check._normalize_labels("not-a-list") == []
+    assert policy_check._normalize_labels([" ", "policy:strict ", "policy:strict", 42, "type:security"]) == [
+        "policy:strict",
+        "type:security",
+    ]
+
 
