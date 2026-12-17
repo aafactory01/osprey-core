@@ -1,0 +1,167 @@
+{
+  "schema_version": "1.0.0",
+  "policy_version": "v1.0.0",
+  "source_ref": "golden-platform-policy@v1.0.0",
+  "monotonic_inheritance": true,
+  "local_override_path": ".scion/local_process_policy.json",
+  "max_file_loc": 400,
+  "cannot_relax_fields": [
+    "trust_boundary_receipts",
+    "playbooks.*.required_receipts",
+    "playbooks.*.requires_tests",
+    "playbooks.*.requires_independent_reviewer",
+    "playbooks.*.requires_linked_issue",
+    "playbooks.*.requires_postmortem",
+    "playbooks.*.max_strikes",
+    "strictness_ratchet_labels",
+    "ratchet_added_receipts",
+    "max_file_loc",
+    "banned_models",
+    "forbidden_patterns"
+  ],
+  "trust_boundary_receipts": [
+    "qa_verdict",
+    "security_audit",
+    "human_release_approval",
+    "prod_deploy"
+  ],
+  "accepted_verdicts": [
+    "PASS",
+    "APPROVED"
+  ],
+  "hmac": {
+    "algorithm": "HMAC-SHA256",
+    "key_env_var": "AUDIT_HMAC_KEY",
+    "min_key_bytes": 16,
+    "key_id_chars": 12,
+    "canonicalization": "json(sort_keys=True, separators=(',', ':'), ensure_ascii=False, allow_nan=False)"
+  },
+  "telemetry": {
+    "ms_per_second": 1000,
+    "trace_id_hex_chars": 16
+  },
+  "playbooks": {
+    "feature": {
+      "path": ".scion/playbooks/feature.md",
+      "required_receipts": [
+        "qa_verdict",
+        "human_release_approval"
+      ],
+      "requires_tests": true,
+      "requires_independent_reviewer": true,
+      "requires_linked_issue": true,
+      "requires_postmortem": false,
+      "max_strikes": 3,
+      "budget_warn_pct": 80
+    },
+    "hotfix": {
+      "path": ".scion/playbooks/hotfix.md",
+      "required_receipts": [
+        "qa_verdict",
+        "human_release_approval",
+        "prod_deploy"
+      ],
+      "requires_tests": true,
+      "requires_independent_reviewer": true,
+      "requires_linked_issue": true,
+      "requires_postmortem": false,
+      "max_strikes": 3,
+      "budget_warn_pct": 80
+    },
+    "sre-incident": {
+      "path": ".scion/playbooks/sre-incident.md",
+      "required_receipts": [
+        "qa_verdict",
+        "security_audit",
+        "human_release_approval",
+        "prod_deploy"
+      ],
+      "requires_tests": true,
+      "requires_independent_reviewer": true,
+      "requires_linked_issue": true,
+      "requires_postmortem": true,
+      "max_strikes": 3,
+      "budget_warn_pct": 80
+    },
+    "ui-polish": {
+      "path": ".scion/playbooks/ui-polish.md",
+      "required_receipts": [
+        "qa_verdict",
+        "human_release_approval"
+      ],
+      "requires_tests": true,
+      "requires_independent_reviewer": true,
+      "requires_linked_issue": true,
+      "requires_postmortem": false,
+      "max_strikes": 3,
+      "budget_warn_pct": 80
+    },
+    "refactor": {
+      "path": ".scion/playbooks/refactor.md",
+      "required_receipts": [
+        "qa_verdict",
+        "human_release_approval"
+      ],
+      "requires_tests": true,
+      "requires_independent_reviewer": true,
+      "requires_linked_issue": true,
+      "requires_postmortem": false,
+      "max_strikes": 3,
+      "budget_warn_pct": 80
+    }
+  },
+  "strictness_ratchet_labels": [
+    "policy:strict",
+    "type:security",
+    "type:prod-incident"
+  ],
+  "ratchet_added_receipts": {
+    "policy:strict": [
+      "qa_verdict",
+      "security_audit",
+      "human_release_approval"
+    ],
+    "type:security": [
+      "security_audit",
+      "human_release_approval"
+    ],
+    "type:prod-incident": [
+      "qa_verdict",
+      "security_audit",
+      "human_release_approval",
+      "prod_deploy"
+    ]
+  },
+  "forbidden_patterns": [
+    {
+      "id": "private_key_header",
+      "regex": "-----BEGIN [A-Z0-9 ]*PRIVATE KEY"
+    },
+    {
+      "id": "github_pat",
+      "regex": "\\b(gh[pousr]_[A-Za-z0-9_]{20,}|github_pat_[A-Za-z0-9_]{20,})\\b"
+    },
+    {
+      "id": "google_api_key",
+      "regex": "\\bAIza[0-9A-Za-z\\-_]{30,}\\b"
+    },
+    {
+      "id": "aws_access_key",
+      "regex": "\\bAKIA[0-9A-Z]{16}\\b"
+    }
+  ],
+  "banned_models": [
+    "auto",
+    "claude-fable-5-1@default",
+    "gemini-3",
+    "haiku",
+    "flash",
+    "flash_lite"
+  ],
+  "error_codes": {
+    "policy_floor_relaxation_denied": "POLICY_FLOOR_RELAXATION_DENIED",
+    "invalid_input": "INVALID_INPUT",
+    "config_error": "CONFIG_ERROR",
+    "missing_hmac_key": "MISSING_HMAC_KEY"
+  }
+}

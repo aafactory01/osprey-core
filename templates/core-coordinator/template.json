@@ -26,7 +26,7 @@
     },
     "system_prompt": "system-prompt.md"
   },
-  "contentHash": "sha256:623e7b6e0c063db2d8f571722b0d4ba1f300ecbf036ad5ed9b8bde1fb76ebc37",
+  "contentHash": "sha256:e2ea4c74582c0d7a5d8c50c6242f65d9565a6531461e5e56c4a1168402053cd7",
   "created": "2026-11-14T19:25:01.105521Z",
   "defaultHarnessConfig": "antigravity",
   "description": "osprey-core coordinator: routes S1_SPEC..S6_DEPLOY_CLOSE, delegates to sub-coordinators, verifies, reports; never implements",
@@ -35,8 +35,8 @@
     {
       "mode": null,
       "path": "agents.md",
-      "sha256": "6d9cac5933d3a8a2e7c2873a0bafcf18cfcd499d1f9ddd7721312ce916edd183",
-      "size": 67105
+      "sha256": "7ad9d7a9a3a822fe103e4a92f67eb0c0a250b53ab6949dc59ee19d0448045cbd",
+      "size": 68046
     },
     {
       "mode": null,
@@ -68,5 +68,5 @@
     "path": "/api/v1/templates/d3cf1e68-e505-4ce4-951c-f487b08728ce"
   },
   "status": "active",
-  "updated": "2026-12-11T22:44:12.192981Z"
+  "updated": "2026-12-17T18:21:55.003391944Z"
 }

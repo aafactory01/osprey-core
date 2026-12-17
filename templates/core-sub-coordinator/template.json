@@ -26,7 +26,7 @@
     },
     "system_prompt": "system-prompt.md"
   },
-  "contentHash": "sha256:7b681f4987ea203be4c9f5f0204bf3301962267e749ac2c32c34384fb89d302c",
+  "contentHash": "sha256:bf1638e2fa52585ac36b4386dee7cf30d1cab46fbbd266053e9d2bd5e3f213c8",
   "created": "2026-11-14T19:25:05.860318Z",
   "defaultHarnessConfig": "antigravity",
   "description": "osprey-core domain sub-coordinator: manages one disjoint specialist tree and verifies hand-backs",
@@ -35,8 +35,8 @@
     {
       "mode": null,
       "path": "agents.md",
-      "sha256": "3a384e4a606051f9d222b6db477a759b874f7955704755bc432df6d1a3171051",
-      "size": 19164
+      "sha256": "373273870d62c07244154e9357aeaf0989a20917664ffba4fb2922f4ed0c0e57",
+      "size": 19975
     },
     {
       "mode": null,
@@ -68,5 +68,5 @@
     "path": "/api/v1/templates/3c94e2d4-e3ce-42ce-b80f-a4f3aaa5805a"
   },
   "status": "active",
-  "updated": "2026-12-11T15:25:48.452557Z"
+  "updated": "2026-12-17T18:21:56.270654304Z"
 }

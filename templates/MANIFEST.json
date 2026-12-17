@@ -34,12 +34,12 @@
       "scope": "project"
     },
     {
-      "contentHash": "sha256:623e7b6e0c063db2d8f571722b0d4ba1f300ecbf036ad5ed9b8bde1fb76ebc37",
+      "contentHash": "sha256:e2ea4c74582c0d7a5d8c50c6242f65d9565a6531461e5e56c4a1168402053cd7",
       "files": [
         {
           "path": "agents.md",
-          "sha256": "6d9cac5933d3a8a2e7c2873a0bafcf18cfcd499d1f9ddd7721312ce916edd183",
-          "size": 67105
+          "sha256": "7ad9d7a9a3a822fe103e4a92f67eb0c0a250b53ab6949dc59ee19d0448045cbd",
+          "size": 68046
         },
         {
           "path": "scion-agent.yaml",
@@ -214,12 +214,12 @@
       "scope": "project"
     },
     {
-      "contentHash": "sha256:7b681f4987ea203be4c9f5f0204bf3301962267e749ac2c32c34384fb89d302c",
+      "contentHash": "sha256:bf1638e2fa52585ac36b4386dee7cf30d1cab46fbbd266053e9d2bd5e3f213c8",
       "files": [
         {
           "path": "agents.md",
-          "sha256": "3a384e4a606051f9d222b6db477a759b874f7955704755bc432df6d1a3171051",
-          "size": 19164
+          "sha256": "373273870d62c07244154e9357aeaf0989a20917664ffba4fb2922f4ed0c0e57",
+          "size": 19975
         },
         {
           "path": "scion-agent.yaml",
