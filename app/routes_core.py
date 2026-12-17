@@ -12,6 +12,7 @@ from app import telemetry
 from app.config_store import CONFIG_SCHEMA, ConfigError, ConfigStore
 from app.errors import ApiError
 from app.health import compute_health
+from app.process_policy import load_process_policy_summary
 from app.workflow_service import workflow_view
 
 core_bp = Blueprint("core", __name__)
@@ -95,6 +96,11 @@ def rollouts() -> Response:
 @core_bp.get("/api/workflow")
 def workflow() -> Response:
     return jsonify(workflow_view(store()))
+
+
+@core_bp.get("/api/process/policy")
+def process_policy() -> Response:
+    return jsonify(load_process_policy_summary(store().root))
 
 
 @core_bp.get("/api/agents")
