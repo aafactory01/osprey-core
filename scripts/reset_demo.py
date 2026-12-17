@@ -171,23 +171,29 @@ def _step_git_baseline(cfg: dict[str, Any], runner: Callable[..., tuple[int, str
 
 def _step_protect_completed(cfg: dict[str, Any], runner: Callable[..., tuple[int, str, str]], repo_root: Path) -> dict[str, Any]:
     start, timeout, repo = time.perf_counter(), int(cfg["cmd_timeout_seconds"]), cfg["repo"]
-    required_stages, verified = set(cfg["completed_stage_labels"]), []
+    default_stages = set(cfg["completed_stage_labels"])
+    per_issue = cfg.get("completed_issue_required_labels") or {}
+    verified = []
     for num in cfg["completed_issues"]:
         issue = json.loads(_run_ok(runner, shlex.split(f"gh api repos/{repo}/issues/{num}"), repo_root, timeout, "GH_ISSUE_GET_FAILED"))
         state = str(issue.get("state", "")).lower()
         labels = {str(lbl.get("name", "")) for lbl in issue.get("labels", [])}
-        missing = sorted(required_stages - labels)
+        required = set(per_issue.get(str(num), default_stages))
+        missing = sorted(required - labels)
         if state != "closed" or missing:
-            raise ResetError("COMPLETED_ISSUE_TAMPERED", f"issue #{num} state={state} missing_stages={missing}")
+            raise ResetError("COMPLETED_ISSUE_TAMPERED", f"issue #{num} state={state} missing_labels={missing}")
         verified.append(int(num))
     return {"status": "PASS", "verified_issues": verified, "latency_ms": _elapsed_ms(start, cfg)}
 
 
 def _step_restore_uncompleted(cfg: dict[str, Any], runner: Callable[..., tuple[int, str, str]], repo_root: Path, confirm: bool) -> dict[str, Any]:
     start, timeout, repo = time.perf_counter(), int(cfg["cmd_timeout_seconds"]), cfg["repo"]
-    target_labels, actions = list(cfg["uncompleted_default_labels"]), []
-    target_set = set(target_labels)
+    default_labels = list(cfg["uncompleted_default_labels"])
+    per_issue = cfg.get("uncompleted_issue_labels") or {}
+    actions: list[str] = []
     for num in cfg["uncompleted_issues"]:
+        target_labels = list(per_issue.get(str(num), default_labels))
+        target_set = set(target_labels)
         issue = json.loads(_run_ok(runner, shlex.split(f"gh api repos/{repo}/issues/{num}"), repo_root, timeout, "GH_ISSUE_GET_FAILED"))
         if str(issue.get("state", "")).lower() != "open":
             if confirm:

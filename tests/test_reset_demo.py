@@ -129,10 +129,14 @@ class FakeHubClient(rd.HubClient):
 
 def _clean_issues(cfg: dict[str, Any]) -> dict[int, dict[str, Any]]:
     out: dict[int, dict[str, Any]] = {}
+    comp_map = cfg.get("completed_issue_required_labels") or {}
+    open_map = cfg.get("uncompleted_issue_labels") or {}
     for num in cfg["completed_issues"]:
-        out[num] = {"number": num, "state": "closed", "labels": [{"name": lbl} for lbl in cfg["completed_stage_labels"]]}
+        lbls = comp_map.get(str(num), cfg["completed_stage_labels"])
+        out[num] = {"number": num, "state": "closed", "labels": [{"name": lbl} for lbl in lbls]}
     for num in cfg["uncompleted_issues"]:
-        out[num] = {"number": num, "state": "open", "labels": [{"name": lbl} for lbl in cfg["uncompleted_default_labels"]]}
+        lbls = open_map.get(str(num), cfg["uncompleted_default_labels"])
+        out[num] = {"number": num, "state": "open", "labels": [{"name": lbl} for lbl in lbls]}
     return out
 
 
@@ -279,3 +283,21 @@ def test_chaos_gh_nonzero_exit_fails_closed():
     runner = FakeGitHubRunner(fail_on="gh pr list")
     report = rd.run_reset(cfg, dry_run=True, confirm=False, cmd_runner=runner, hub_client=FakeHubClient(cfg))
     assert report["status"] == "FAIL" and report["errors"][0]["taxonomy"] == "GH_PR_LIST_FAILED"
+
+
+def test_dual_mode_20_issue_config_and_per_issue_labels():
+    cfg = _load_cfg()
+    assert len(cfg["completed_issues"]) == 10 and len(cfg["uncompleted_issues"]) == 10
+    assert len(cfg["completed_threads"]) == 10 and len(cfg["uncompleted_threads"]) == 10
+    issues = _clean_issues(cfg)
+    issues[54] = {"number": 54, "state": "closed", "labels": [{"name": "mode:workflow"}]}
+    runner = FakeGitHubRunner(issues=issues)
+    hub = FakeHubClient(cfg)
+    report = rd.run_reset(cfg, dry_run=False, confirm=True, cmd_runner=runner, hub_client=hub)
+    assert report["status"] == "PASS"
+    assert len(report["steps"]["protect_completed"]["verified_issues"]) == 10
+    assert "reopened_issue:#54" in report["steps"]["restore_uncompleted"]["actions"]
+    assert "restored_labels:#54" in report["steps"]["restore_uncompleted"]["actions"]
+    label_calls = [json.loads(body)["labels"] for cmd, body in runner.mutations if "/issues/54/labels" in " ".join(cmd) and body]
+    assert label_calls == [["mode:process", "playbook:feature"]]
+
