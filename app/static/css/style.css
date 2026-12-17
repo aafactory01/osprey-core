@@ -90,6 +90,7 @@ code, .mono { font-family: var(--mono); font-size: 0.85em; overflow-wrap: anywhe
 [role="tab"] { display: inline-flex; align-items: center; gap: 8px; padding: 12px 14px; border: 0; border-bottom: 3px solid transparent; background: transparent; color: var(--muted); font: inherit; font-weight: 600; cursor: pointer; white-space: nowrap; }
 [role="tab"]:hover { color: var(--text); background: var(--surface-2); }
 [role="tab"][aria-selected="true"] { color: var(--text); border-bottom-color: var(--accent); }
+[role="tab"]:focus-visible, .badge:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: var(--radius); }
 
 main { max-width: 1280px; margin: 0 auto; padding: 24px 16px 48px; }
 main:focus { outline: none; }

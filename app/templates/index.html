@@ -44,7 +44,7 @@
         <p class="meta" id="service-meta" aria-live="polite">Loading service metadata</p>
       </div>
     </div>
-    <button id="theme-toggle" class="btn btn-ghost" type="button" aria-pressed="false">
+    <button id="theme-toggle" class="btn btn-ghost" type="button" aria-pressed="false" aria-label="Toggle light or dark theme">
       <svg class="icon theme-icon-dark" aria-hidden="true"><use href="#i-moon"></use></svg>
       <svg class="icon theme-icon-light" aria-hidden="true"><use href="#i-sun"></use></svg>
       <b class="theme-label">Dark theme</b>
@@ -82,7 +82,7 @@
     <section role="tabpanel" id="panel-workflow" aria-labelledby="tab-workflow" tabindex="0" hidden>
       <header class="panel-head">
         <div>
-          <h2>Workflow stage timeline <mark class="badge" id="workflow-mode">Hybrid</mark></h2>
+          <h2>Workflow stage timeline <mark class="badge" id="workflow-mode" aria-label="Workflow execution mode: Hybrid">Hybrid</mark></h2>
           <p class="muted">Agentic stages S1 to S4, deterministic stages S5 and S6. Select a stage for owners, gates, and evidence. The release gate and deploy stages show live Cloud Build and Cloud Deploy status.</p>
         </div>
         <div class="panel-actions">
