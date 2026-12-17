@@ -289,3 +289,14 @@ def test_chaos_empty_packet_fails_closed(tmp_path):
     assert rc == 1
     assert report["status"] == "FAIL"
     assert any(f["code"] == "INVALID_INPUT" for f in report["failures"])
+
+
+def test_hotfix_normalizes_whitespace_in_playbook_and_labels():
+    golden = policy_check.load_golden_policy(POLICY_PATH)
+    pkt = _build_packet("hotfix", labels=[" ", "policy:strict "])
+    pkt["issue"]["playbook"] = "  hotfix  "
+    report = policy_check.evaluate_packet(pkt, golden, {"AUDIT_HMAC_KEY": TEST_HMAC_KEY})
+    assert report["playbook"] == "hotfix"
+    assert "security_audit" in report["effective_required_receipts"]
+    assert report["status"] == "FAIL"  # ratchet added security_audit which was not signed
+

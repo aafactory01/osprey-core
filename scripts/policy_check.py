@@ -161,6 +161,8 @@ def _check_linked_issue(packet: Mapping[str, Any], policy: Mapping[str, Any]) ->
     rationale = issue.get("rationale", packet.get("rationale"))
     if not _is_int(num) or num <= 0:
         return False, "missing or invalid linked issue number", str(playbook or "")
+    if isinstance(playbook, str):
+        playbook = playbook.strip()
     if not isinstance(playbook, str) or playbook not in policy["playbooks"]:
         return False, f"unknown or missing playbook: {playbook!r}", str(playbook or "")
     if not isinstance(rationale, str) or not rationale.strip():
@@ -305,7 +307,7 @@ def evaluate_packet(
     note("linked_issue_and_rationale", ok_issue, detail_issue)
     issue_obj = packet.get("issue") if isinstance(packet.get("issue"), dict) else {}
     labels = issue_obj.get("labels", packet.get("labels", []))
-    label_list = [x for x in labels if isinstance(x, str)] if isinstance(labels, list) else []
+    label_list = [x.strip() for x in labels if isinstance(x, str) and x.strip()] if isinstance(labels, list) else []
     required_receipts = compute_effective_receipts(effective, playbook, label_list) if ok_issue else []
     pb_cfg = effective["playbooks"].get(playbook, {}) if ok_issue else {}
 
