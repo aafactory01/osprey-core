@@ -123,6 +123,15 @@ class TelemetryRing:
             if self._events is not None:
                 self._events.clear()
 
+    def utilization(self) -> dict[str, Any]:
+        """Return bounded ring occupancy telemetry without allocating a snapshot copy."""
+        with self._lock:
+            if self._events is None:
+                return {"configured": False, "size": 0, "capacity": None, "at_capacity": False}
+            size = len(self._events)
+            cap = self._events.maxlen
+            return {"configured": True, "size": size, "capacity": cap, "at_capacity": cap is not None and size >= cap}
+
 
 RING = TelemetryRing()
 
