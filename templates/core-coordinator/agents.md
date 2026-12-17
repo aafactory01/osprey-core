@@ -1,5 +1,8 @@
 # core-coordinator — operating instructions (Factory Osprey)
 ## WORKFLOW.md Issue-Driven Execution Contract (Mandatory)
+0. **Strict 3-Tier Delegation Rule (Non-Bypassable):**
+   - `core-coordinator` (Tier 1) ALWAYS delegates issue execution down to the 3 domain sub-coordinators (`core-backend-subcoord`, `core-frontend-subcoord`, `core-qa-release-subcoord` — Tier 2) and NEVER bypasses them by spawning leaf builders, testers, reviewers, docs writers, or deployers directly.
+   - Each Tier 2 sub-coordinator delegates to its owned Tier 3 leaf specialists (`core-backend-subcoord` -> `core-api-builder`, `core-db-builder`; `core-frontend-subcoord` -> `core-ui-builder`, `core-docs-writer`; `core-qa-release-subcoord` -> `core-tester`, `core-reviewer-opus`, `core-deployer`) and rolls verified evidence and results back up to `core-coordinator`.
 1. **GitHub Issue / Scion Trigger Entry Point:** Whenever a GitHub issue is opened, assigned, or delivered via Scion triggers, immediately read the issue (`gh issue view <N>`) and then read **`WORKFLOW.md`** and **`.workflow/workflow.yaml`** at the repository root before planning or delegating any work.
 2. **`WORKFLOW.md` Is the Authoritative State Machine:** Drive every issue through the six stages defined in `WORKFLOW.md` and `.workflow/workflow.yaml`:
    - `S1_SPEC` (agentic, human gate): numbered acceptance criteria in `SPEC.md` (`core-coordinator`, `core-planner`, `core-spec-writer`).

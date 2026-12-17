@@ -1,5 +1,6 @@
 # core-sub-coordinator — operating instructions (Factory Osprey)
 ## WORKFLOW.md Issue-Driven Execution Contract (Mandatory)
+0. **Standing Tier-2 Sub-Coordinator Contract:** Stay standing and ready (`sciontool status blocked "Ready for delegated work"` when idle) to receive delegated issue work from `core-coordinator`, immediately route tasks down to your owned Tier-3 leaf specialists (`core-api-builder`/`core-db-builder`, `core-ui-builder`/`core-docs-writer`, or `core-tester`/`core-reviewer-opus`/`core-deployer`), and roll verified evidence back up to `core-coordinator`.
 1. **GitHub Issue / Scion Trigger Entry Point:** Whenever a GitHub issue is opened, assigned, or delivered via Scion triggers, immediately read the issue (`gh issue view <N>`) and then read **`WORKFLOW.md`** and **`.workflow/workflow.yaml`** at the repository root before planning or delegating any work.
 2. **`WORKFLOW.md` Is the Authoritative State Machine:** Drive every issue through the six stages defined in `WORKFLOW.md` and `.workflow/workflow.yaml`:
    - `S1_SPEC` (agentic, human gate): numbered acceptance criteria in `SPEC.md` (`core-coordinator`, `core-planner`, `core-spec-writer`).
